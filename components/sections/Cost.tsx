@@ -17,7 +17,7 @@ export default function Cost() {
             <div key={f.title} className="rounded-2xl border border-line border-t-4 border-t-orange bg-white p-7 shadow-card">
               <div className="flex items-center justify-between">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-soft text-orange-deep">{icons[i % icons.length]}</span>
-                <span aria-hidden="true" className="font-heading text-4xl font-extrabold text-line">0{i + 1}</span>
+                <span aria-hidden="true" className="font-heading text-4xl font-extrabold text-[#838c9b]">0{i + 1}</span>
               </div>
               <h3 className="mt-5 text-xl font-bold text-ink">{f.title}</h3>
               <p className="mt-2 text-muted">{f.text}</p>
