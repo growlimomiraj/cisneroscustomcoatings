@@ -10,7 +10,7 @@ function Logo({ className = "" }: { className?: string }) {
   // Text logo until the client's logo file is added
   return (
     <span className={`flex flex-col font-display uppercase leading-[0.95] ${className}`}>
-      <span className="text-2xl text-yellow md:text-[1.75rem]">Cisneros</span>
+      <span className="text-2xl text-yellow md:text-[1.75rem]">Cisneros</span>{" "}
       <span className="text-[0.7rem] tracking-wide text-white md:text-xs">Decorative Concrete</span>
     </span>
   );
@@ -23,7 +23,7 @@ export default function Header() {
       {/* Desktop */}
       <div className="hidden md:block">
         <div className="relative">
-          <a href={site.route} aria-label={`${site.businessName} home`} className="absolute left-0 top-0 z-10 flex h-[132px] items-center border-r-[3px] border-b-[3px] border-black bg-black px-6">
+          <a href={site.route} className="absolute left-0 top-0 z-10 flex h-[132px] items-center border-r-[3px] border-b-[3px] border-black bg-black px-6">
             <Logo />
           </a>
           <div className="bg-yellow-grad">
@@ -63,7 +63,7 @@ export default function Header() {
           </a>
         </div>
         <div className="relative flex h-14 items-center justify-between border-b-[3px] border-yellow bg-black px-4">
-          <a href={site.route} aria-label={`${site.businessName} home`}>
+          <a href={site.route}>
             <Logo />
           </a>
           <details className="group">

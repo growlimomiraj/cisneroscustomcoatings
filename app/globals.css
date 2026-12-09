@@ -1,5 +1,28 @@
 @import "tailwindcss";
 
+/*
+ * Black Han Sans (SIL OFL), self-hosted. Google ships it in ~100 Korean-ordered slices with
+ * Latin letters scattered across several of them; only the slices holding Latin letters,
+ * digits and the symbols this page uses are kept, and their ranges are trimmed to those.
+ * The letter slices are preloaded in app/layout.tsx so headlines paint in the real font.
+ */
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-latin.woff2) format("woff2"); unicode-range: U+2000-2012, U+2015-201B, U+201E-206F, U+2193; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-larrow.woff2) format("woff2"); unicode-range: U+B4, U+20AC, U+2190; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-dollar.woff2) format("woff2"); unicode-range: U+24, U+60, U+2191, U+2606; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-arrow.woff2) format("woff2"); unicode-range: U+D7, U+EA, U+FC, U+2192; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-star.woff2) format("woff2"); unicode-range: U+E7, U+2022, U+2605; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-sym2.woff2) format("woff2"); unicode-range: U+23, U+25, U+5F, U+A9; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-sym1.woff2) format("woff2"); unicode-range: U+26, U+2B, U+3E, U+40, U+7E; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-h.woff2) format("woff2"); unicode-range: U+48, U+7C; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-imn.woff2) format("woff2"); unicode-range: U+39, U+49, U+4D-4E, U+A0; }
+@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-core.woff2) format("woff2"); unicode-range: U+20-22, U+27-2A, U+2C-38, U+3A-3B, U+3F, U+41-47, U+4A-4C, U+4F-5D, U+61-7B, U+7D, U+A1, U+AB, U+AE, U+B7, U+BB, U+BF, U+2013-2014, U+201C-201D, U+2122; }
+/* Metric-matched fallback so the swap causes no layout shift */
+@font-face { font-family: "Black Han Sans Fallback"; src: local(Arial); ascent-override: 63.12%; descent-override: 16.78%; line-gap-override: 19.97%; size-adjust: 125.17%; }
+
+:root {
+  --nf-display: "Black Han Sans", "Black Han Sans Fallback";
+}
+
 /* Design tokens — matched to the reference page's palette and type */
 @theme inline {
   --color-yellow: #fec809;
@@ -11,7 +34,7 @@
   --color-slate: #3d3d3d;
   --color-soft: #d1d5db;
   --color-line: rgba(255, 255, 255, 0.18);
-  --color-danger: #e5533d;
+  --color-danger: #c0392b;
   --font-display: var(--nf-display), "Arial Black", Impact, sans-serif;
   --font-sans: var(--nf-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
