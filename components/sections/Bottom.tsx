@@ -42,7 +42,7 @@ export function Faq() {
     <section id="faq" className="scroll-mt-20 bg-white">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:py-24 lg:grid-cols-[0.9fr_1.6fr]">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] text-orange-deep">
+          <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] text-orange-dark">
             <span className="h-0.5 w-8 rounded-full bg-orange" aria-hidden="true" />
             FAQ
           </p>

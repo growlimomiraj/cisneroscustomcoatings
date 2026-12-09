@@ -13,7 +13,7 @@ export default function Heading({ eyebrow, title, intro, center = false, tone = 
   return (
     <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow ? (
-        <p className={`flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] ${dark ? "text-orange" : "text-orange-deep"} ${center ? "justify-center" : ""}`}>
+        <p className={`flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] ${dark ? "text-orange" : "text-orange-dark"} ${center ? "justify-center" : ""}`}>
           <span className="h-0.5 w-8 rounded-full bg-orange" aria-hidden="true" />
           {eyebrow}
         </p>
