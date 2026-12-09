@@ -75,7 +75,7 @@ export const site = {
     closingSub: "Free site assessment. Pricing based on square footage, slab condition and system.",
   },
 
-  topTagline: "Licensed & Insured · CA Lic. #1027106",
+  topTagline: "Licensed & Insured | CA Lic. #1027106",
 
   nav: [
     { label: "Services", href: "#services" },
