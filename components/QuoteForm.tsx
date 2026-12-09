@@ -173,7 +173,11 @@ export default function QuoteForm({ idPrefix, location, asHeading = false }: Pro
           disabled={status === "sending"}
           className="inline-flex min-h-14 w-full items-center justify-center border-[3px] border-black bg-yellow px-10 font-display text-xl uppercase text-black hover:bg-white disabled:opacity-70 sm:w-auto md:text-2xl"
         >
-          {step === 1 ? "Next Step →" : status === "sending" ? "Sending…" : "Get Quote"}
+          {step === 1 ? (
+            <>
+              Next Step<span aria-hidden="true" className="ml-2 font-sans font-bold">→</span>
+            </>
+          ) : status === "sending" ? "Sending…" : "Get Quote"}
         </button>
       </div>
 

@@ -91,7 +91,7 @@ export const site = {
     { top: "DIR", bottom: "Registered", small: "Ready for public works and school projects" },
     { top: "Food", bottom: "Grade", small: "HACCP-standard Ucrete PU cement for kitchens" },
     { top: "15+", bottom: "Years", small: "500+ commercial and public projects" },
-    { top: "4.9★", bottom: "Google", small: "Rated by our clients" },
+    { top: "4.9", bottom: "Google", small: "Rated by our clients", star: true },
   ],
 
   whyChoose: [
