@@ -1,39 +1,41 @@
-import Image from "next/image";
 import { site, dirLabel } from "@/site.config";
-import { CheckIcon } from "../icons";
+import Media from "../Media";
+import { BuildingIcon, ClockIcon, DropIcon, LayersIcon, ShieldIcon, StarIcon } from "../icons";
+import Heading from "./Heading";
 
-/** Yellow section with an accordion of reasons (native <details>, first one open) + brand panel. */
+const icons = [<ShieldIcon key="s" />, <BuildingIcon key="b" />, <LayersIcon key="l" />, <DropIcon key="d" />, <ClockIcon key="c" />, <StarIcon key="st" className="h-6 w-6" />];
+
+/** Reason cards with icons + a photo with a floating experience card. */
 export default function WhyChoose() {
   const items: { title: string; text: string }[] = site.whyChoose.map((w, i) => (i === 0 ? { ...w, text: `${w.text} DIR ${dirLabel}.` } : w));
   if (site.commercialWarranty) items.push({ title: "Commercial Warranty", text: site.commercialWarranty });
   return (
-    <section id="why" className="bg-yellow-grad border-y-[3px] border-black">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr] md:py-20">
+    <section id="why" className="bg-white">
+      <div className="mx-auto grid max-w-7xl items-start gap-12 px-4 py-16 md:py-24 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <h2 className="font-display text-[2.2rem] leading-none text-black md:text-6xl">Why Choose Us</h2>
-          <p className="mt-3 text-xl font-bold text-black">What every {site.businessName} project includes</p>
-          <div className="mt-6 space-y-2">
+          <Heading eyebrow="Why facility managers choose us" title={`Why ${site.businessName}`} />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {items.map((w, i) => (
-              <details key={w.title} name="why" open={i === 0} className="group border-2 border-black bg-slate">
-                <summary className="flex min-h-14 items-center gap-3 px-4 font-display text-lg uppercase text-white md:text-xl">
-                  <CheckIcon className="h-5 w-5 shrink-0 text-yellow" />
-                  {w.title}
-                </summary>
-                <p className="bg-navy px-4 py-4 text-white">{w.text}</p>
-              </details>
+              <div key={w.title} className="rounded-2xl border border-line bg-white p-5 transition-shadow hover:shadow-card">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-orange">{icons[i % icons.length]}</span>
+                <h3 className="mt-4 text-lg font-bold text-ink">{w.title}</h3>
+                <p className="mt-1 text-[15px] text-muted">{w.text}</p>
+              </div>
             ))}
           </div>
         </div>
-        <div className="flex aspect-square items-center justify-center border-[3px] border-black bg-black p-8 text-center">
-          {site.logo ? (
-            <Image src={site.logo.src} alt={site.businessName} width={site.logo.width} height={site.logo.height} sizes="(min-width: 768px) 420px, 90vw" quality={75} className="h-auto w-full" />
-          ) : (
-            <span className="font-display uppercase leading-[0.95]">
-              <span className="block text-5xl text-yellow md:text-6xl">Cisneros</span>
-              <span className="mt-2 block text-lg text-white md:text-xl">Decorative Concrete</span>
-              <span className="mt-6 block text-sm text-soft">Logo needed</span>
-            </span>
-          )}
+        <div className="relative mb-6 lg:sticky lg:top-28">
+          <Media img={site.images.heavyTraffic} placeholder="Finished commercial floor" sizes="(min-width: 1024px) 520px, 100vw" aspect="aspect-[4/5]" className="rounded-2xl shadow-lift" />
+          <div className="absolute -bottom-6 left-6 right-6 grid grid-cols-2 divide-x divide-line rounded-2xl bg-white p-5 text-center shadow-lift">
+            <p>
+              <span className="block font-heading text-3xl font-extrabold text-ink">{site.yearsInBusiness}</span>
+              <span className="text-sm text-muted">Years in business</span>
+            </p>
+            <p>
+              <span className="block font-heading text-3xl font-extrabold text-ink">{site.projects}</span>
+              <span className="text-sm text-muted">Projects completed</span>
+            </p>
+          </div>
         </div>
       </div>
     </section>

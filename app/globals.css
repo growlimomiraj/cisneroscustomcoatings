@@ -1,88 +1,59 @@
 @import "tailwindcss";
 
 /*
- * Black Han Sans (SIL OFL), self-hosted. Google ships it in ~100 Korean-ordered slices with
- * Latin letters scattered across several of them; only the slices holding Latin letters,
- * digits and the symbols this page uses are kept, and their ranges are trimmed to those.
- * The four slices with the letters (core, h, imn, sym1) are preloaded in app/layout.tsx; the
- * rest load only if their characters appear in display text.
+ * Design tokens — taken from the client's own website (cisneroscustomcoatings.com):
+ * charcoal header #232323, brand orange #EC8C23 with a gradient to #874700,
+ * cool light section backgrounds #EEF1FA / #F2F3F7, body text #333.
+ * Text on orange uses the deeper end of the gradient so white text passes WCAG AA.
  */
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-sym1.woff2) format("woff2"); unicode-range: U+26, U+2B, U+3E, U+40, U+7E; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-h.woff2) format("woff2"); unicode-range: U+48, U+7C; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-imn.woff2) format("woff2"); unicode-range: U+39, U+49, U+4D-4E, U+A0; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-core.woff2) format("woff2"); unicode-range: U+20-22, U+27-2A, U+2C-38, U+3A-3B, U+3F, U+41-47, U+4A-4C, U+4F-5D, U+61-7B, U+7D, U+A1, U+AB, U+AE, U+B7, U+BB, U+BF, U+2013-2014, U+201C-201D, U+2122; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-latin.woff2) format("woff2"); unicode-range: U+2000-2012, U+2015-201B, U+201E-206F, U+2193; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-larrow.woff2) format("woff2"); unicode-range: U+B4, U+20AC, U+2190; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-dollar.woff2) format("woff2"); unicode-range: U+24, U+60, U+2191, U+2606; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-arrow.woff2) format("woff2"); unicode-range: U+D7, U+EA, U+FC, U+2192; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-star.woff2) format("woff2"); unicode-range: U+E7, U+2022, U+2605; }
-@font-face { font-family: "Black Han Sans"; font-display: swap; src: url(/fonts/bhs-sym2.woff2) format("woff2"); unicode-range: U+23, U+25, U+5F, U+A9; }
-/* Metric-matched fallback so the swap causes no layout shift */
-@font-face { font-family: "Black Han Sans Fallback"; src: local(Arial); ascent-override: 63.12%; descent-override: 16.78%; line-gap-override: 19.97%; size-adjust: 125.17%; }
-
-:root {
-  --nf-display: "Black Han Sans", "Black Han Sans Fallback";
-}
-
-/* Design tokens — matched to the reference page's palette and type */
 @theme inline {
-  --color-yellow: #fec809;
-  --color-yellow-2: #ee9a07;
-  --color-navy: #003670;
-  --color-ink: #000000;
-  --color-coal: #111111;
-  --color-card: #1a1a1a;
-  --color-slate: #3d3d3d;
-  --color-soft: #d1d5db;
-  --color-line: rgba(255, 255, 255, 0.18);
+  --color-ink: #232323;
+  --color-coal: #161616;
+  --color-orange: #ec8c23;
+  --color-orange-deep: #b45f06;
+  --color-orange-dark: #874700;
+  --color-orange-soft: #fdf1e4;
+  --color-mist: #eef1fa;
+  --color-cloud: #f2f3f7;
+  --color-body: #333333;
+  --color-muted: #5b6472;
+  --color-line: #dde1ea;
+  --color-navy: #1f2c3d;
   --color-danger: #c0392b;
-  --font-display: var(--nf-display), "Arial Black", Impact, sans-serif;
+  --font-heading: var(--nf-heading), "Segoe UI", Arial, sans-serif;
   --font-sans: var(--nf-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgba(17, 24, 39, 0.06), 0 8px 24px rgba(17, 24, 39, 0.08);
+  --shadow-lift: 0 18px 40px rgba(17, 24, 39, 0.18);
 }
 
 html {
-  background: #000;
-  color: #fff;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 96px;
-}
-@media (min-width: 768px) {
-  html { scroll-padding-top: 132px; }
+  scroll-padding-top: 84px;
 }
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
-/* Yellow gradient band */
-.bg-yellow-grad {
-  background-color: #fec809;
-  background-image: linear-gradient(180deg, #fec809 0%, #ee9a07 100%);
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
 }
 
-/* Dark "concrete" texture done in CSS (no image request) */
-.bg-texture {
-  background-color: #161616;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 7px 7px, 13px 13px;
-  background-position: 0 0, 3px 5px;
+/* Brand gradient (client site: 275deg #EC8C22 → #874700), deepened for text contrast */
+.bg-brand {
+  background-color: #b45f06;
+  background-image: linear-gradient(135deg, #c8690c 0%, #874700 100%);
 }
-.bg-texture-gray {
-  background-color: #3d3d3d;
-  background-image:
-    radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px),
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 6px 6px, 11px 11px;
-  background-position: 0 0, 2px 4px;
+.bg-brand:hover {
+  background-image: linear-gradient(135deg, #b45f06 0%, #6f3a00 100%);
 }
 
-/* Dashed yellow photo frame */
-.frame-dashed {
-  border: 3px dashed #fec809;
-  padding: 10px;
+/* Subtle diagonal-line texture for charcoal sections (client site uses a diagonal-lines pattern) */
+.bg-lines {
+  background-color: #232323;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 14px);
 }
 
 /* Skip layout/paint for below-the-fold sections until needed */
@@ -95,6 +66,7 @@ body {
 summary::-webkit-details-marker { display: none; }
 summary { list-style: none; cursor: pointer; }
 details[open] .faq-icon { transform: rotate(45deg); }
+.faq-icon { transition: transform 0.2s ease; }
 
 /* Horizontal gallery (scroll-snap) */
 .snap-track {
@@ -105,6 +77,10 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .snap-track > * { scroll-snap-align: start; }
 
 :focus-visible {
-  outline: 3px solid #fec809;
+  outline: 3px solid #ec8c23;
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

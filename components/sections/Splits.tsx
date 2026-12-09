@@ -3,6 +3,7 @@ import { site, dirLabel } from "@/site.config";
 import CtaButtons from "../CtaButtons";
 import Media from "../Media";
 import { CheckIcon } from "../icons";
+import Heading from "./Heading";
 
 type SplitProps = {
   eyebrow: string;
@@ -11,29 +12,30 @@ type SplitProps = {
   img: ImageAsset;
   placeholder: string;
   imageSide: "left" | "right";
-  bg: "gray" | "black" | "texture";
+  bg: "white" | "mist";
+  /** Small floating label on the photo */
+  badge: string;
   ctaLocation?: string;
 };
 
-const bgClass = { gray: "bg-texture-gray", black: "bg-black", texture: "bg-texture" };
-
-/** Dashed-yellow-framed photo + text, alternating sides on desktop; photo first on mobile. */
-function Split({ eyebrow, heading, bullets, img, placeholder, imageSide, bg, ctaLocation }: SplitProps) {
+/** Rounded photo on an offset orange block, text with check-circle bullets. */
+function Split({ eyebrow, heading, bullets, img, placeholder, imageSide, bg, badge, ctaLocation }: SplitProps) {
   return (
-    <section className={bgClass[bg]}>
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:gap-14 md:py-20">
-        <div className={imageSide === "right" ? "md:order-2" : ""}>
-          <div className="frame-dashed">
-            <Media img={img} placeholder={placeholder} sizes="(min-width: 768px) 600px, 100vw" aspect="aspect-[4/5] md:aspect-[5/6]" />
-          </div>
+    <section className={bg === "mist" ? "bg-mist" : "bg-white"}>
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:gap-16 md:py-24">
+        <div className={`relative ${imageSide === "right" ? "md:order-2" : ""}`}>
+          <div className={`bg-brand absolute -bottom-4 h-2/3 w-2/3 rounded-2xl ${imageSide === "right" ? "-right-4" : "-left-4"}`} aria-hidden="true" />
+          <Media img={img} placeholder={placeholder} sizes="(min-width: 768px) 600px, 100vw" aspect="aspect-[4/3]" className="rounded-2xl shadow-lift" />
+          <span className="absolute left-4 top-4 rounded-lg bg-white px-3 py-1.5 text-sm font-bold text-ink shadow-card">{badge}</span>
         </div>
         <div>
-          <p className="text-sm font-bold uppercase tracking-[0.12em] text-yellow">{eyebrow}</p>
-          <h2 className="mt-2 font-display text-[1.9rem] leading-[1.08] text-yellow md:text-5xl">{heading}</h2>
-          <ul className="mt-7 space-y-4 text-lg text-white">
+          <Heading eyebrow={eyebrow} title={heading} />
+          <ul className="mt-7 space-y-3.5">
             {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3">
-                <CheckIcon className="mt-1 h-5 w-5 shrink-0 text-yellow" />
+              <li key={b} className="flex items-start gap-3 text-[17px]">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-soft text-orange-deep">
+                  <CheckIcon className="h-4 w-4" />
+                </span>
                 <span>{b}</span>
               </li>
             ))}
@@ -47,21 +49,15 @@ function Split({ eyebrow, heading, bullets, img, placeholder, imageSide, bg, cta
 
 export function OperationsSplit() {
   const s = site.operationsSplit;
-  return <Split {...s} img={site.images.operations} placeholder="Crew working in an open facility" imageSide="left" bg="gray" />;
-}
-
-export function HeavyTrafficSplit() {
-  const s = site.heavyTrafficSplit;
   return (
     <Split
-      eyebrow={s.eyebrow}
-      heading={s.heading}
-      bullets={s.bullets}
-      img={site.images.heavyTraffic}
-      placeholder="Finished commercial floor in use"
+      {...s}
+      img={site.images.operations}
+      placeholder="Finished floor in a working facility"
       imageSide="right"
-      bg="gray"
-      ctaLocation="heavy_traffic"
+      bg="white"
+      badge="Scheduled around your hours"
+      ctaLocation="operations"
     />
   );
 }
@@ -77,7 +73,8 @@ export function PublicWorksSplit() {
       img={site.images.publicWorks}
       placeholder="Finished school floor"
       imageSide="left"
-      bg="black"
+      bg="mist"
+      badge="DIR-registered"
     />
   );
 }

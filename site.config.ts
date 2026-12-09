@@ -87,23 +87,21 @@ export const site = {
     closingSub: "Free site assessment. Pricing based on square footage, slab condition and system.",
   },
 
-  topTagline: "Licensed & Insured | CA Lic. #1027106",
-
   nav: [
     { label: "Services", href: "#services" },
     { label: "Industries", href: "#industries" },
+    { label: "Projects", href: "#projects" },
     { label: "Process", href: "#process" },
     { label: "Pricing", href: "#pricing" },
-    { label: "Reviews", href: "#reviews" },
     { label: "FAQ", href: "#faq" },
   ],
 
-  // Two-line big stat + one-line description (yellow strip under the form)
+  // Stats bar under the hero
   stats: [
-    { top: "DIR", bottom: "Registered", small: "Ready for public works and school projects" },
-    { top: "Food", bottom: "Grade", small: "HACCP-standard Ucrete PU cement for kitchens" },
-    { top: "15+", bottom: "Years", small: "500+ commercial and public projects" },
-    { top: "4.9", bottom: "Google", small: "Rated by our clients", star: true },
+    { value: "500+", label: "Commercial & public projects", icon: "building" as const },
+    { value: "15+", label: "Years installing floors", icon: "clock" as const },
+    { value: "4.9", label: "Google rating", icon: "star" as const },
+    { value: "DIR", label: "Registered for public works", icon: "shield" as const },
   ],
 
   whyChoose: [
@@ -114,14 +112,14 @@ export const site = {
     { title: "Scheduled Around You", text: "Installs planned around school calendars and business hours." },
   ],
 
-  callBar: {
-    heading: "Get a Quote for Your Facility",
-    sub: "Concrete Polishing · Epoxy Flooring · Industrial Coatings",
+  ctaBand: {
+    heading: "Need a floor that keeps up with your facility?",
+    sub: "Free site assessment and a written quote. Concrete polishing, epoxy flooring and industrial coatings.",
   },
 
   gallery: {
-    eyebrow: "Recent work",
-    heading: "Commercial Floors We've Finished",
+    eyebrow: "More of our work",
+    heading: "Floors Built for Real Facilities",
     slides: [
       { img: photo("gal-hangar", 1200, 1600, "Aircraft hangar with a glossy grey epoxy floor"), caption: "Aircraft hangar — epoxy" },
       { img: photo("gal-warehouse-grey", 1200, 900, "Warehouse with racking and a light grey epoxy floor"), caption: "Warehouse — grey epoxy" },
@@ -205,6 +203,7 @@ export const site = {
 
   // ---------- Copy ----------
   hero: {
+    eyebrow: "Commercial & Industrial Flooring · Central California",
     h1: "Commercial Floors Built for Heavy Traffic — Polished Concrete, Epoxy & Industrial Coatings",
     sub: "Seamless, slip-resistant, easy-to-clean floors for warehouses, schools, healthcare and food service.",
     bullets: [
@@ -286,7 +285,7 @@ export const site = {
       ],
     },
   ],
-  alsoServing: "Also: hotels, locker rooms, showrooms.",
+  alsoServing: "Also serving hotels, locker rooms and showrooms.",
 
   why: [
     "Public-works ready: DIR-registered for prevailing-wage projects", // [confirm certified payroll]

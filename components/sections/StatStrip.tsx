@@ -1,18 +1,28 @@
 import { site } from "@/site.config";
+import { BuildingIcon, ClockIcon, ShieldIcon, StarIcon } from "../icons";
 
-/** Yellow gradient strip: four two-line display stats with a short line under each. */
+const icons = {
+  building: <BuildingIcon />,
+  clock: <ClockIcon />,
+  star: <StarIcon className="h-6 w-6" />,
+  shield: <ShieldIcon />,
+};
+
+/** White stats bar directly under the hero. */
 export default function StatStrip() {
   return (
-    <section aria-label="At a glance" className="bg-yellow-grad border-y-[3px] border-black text-black">
-      <ul className="mx-auto grid max-w-7xl grid-cols-2 md:grid-cols-4">
+    <section aria-label="At a glance" className="border-b border-line bg-white">
+      <ul className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
         {site.stats.map((s, i) => (
-          <li key={s.top} className={`px-4 py-7 text-center md:py-9 ${i % 2 === 1 ? "border-l-2 border-black/25" : ""} ${i === 2 ? "md:border-l-2 md:border-black/25" : ""} ${i > 1 ? "border-t-2 border-black/25 md:border-t-0" : ""}`}>
-            <span className="block font-display text-3xl uppercase leading-none md:text-[2.6rem]">
-              {s.top}
-              {"star" in s ? <span className="font-sans">★</span> : null}
+          <li
+            key={s.label}
+            className={`flex items-center gap-4 px-4 py-6 md:px-6 md:py-8 ${i % 2 === 1 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-soft text-orange-deep">{icons[s.icon]}</span>
+            <span>
+              <span className="block font-heading text-2xl font-extrabold leading-none text-ink md:text-3xl">{s.value}</span>
+              <span className="mt-1 block text-sm leading-snug text-muted">{s.label}</span>
             </span>
-            <span className="block font-display text-3xl uppercase leading-none md:text-[2.6rem]">{s.bottom}</span>
-            <span className="mx-auto mt-3 block max-w-[16rem] text-sm font-medium md:text-base">{s.small}</span>
           </li>
         ))}
       </ul>

@@ -11,15 +11,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const h2 = "pt-2 font-display text-2xl text-yellow";
+const h2 = "pt-4 text-2xl font-bold text-ink";
 
 export default function PrivacyPage() {
   return (
     <>
       <SimpleHeader />
-      <main className="mx-auto max-w-2xl space-y-4 px-4 py-12 text-white">
-        <h1 className="font-display text-4xl text-yellow">Privacy Policy</h1>
-        <p className="text-sm text-soft">Last updated: {site.privacyLastUpdated}</p>
+      <main className="mx-auto max-w-2xl space-y-4 px-4 py-12 text-body">
+        <h1 className="text-4xl font-extrabold text-ink">Privacy Policy</h1>
+        <p className="text-sm text-muted">Last updated: {site.privacyLastUpdated}</p>
         <h2 className={h2}>What we collect</h2>
         <p>
           When you request a quote, we collect your name, company, phone, email, facility type, service and approximate
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
         <h2 className={h2}>Access or deletion</h2>
         <p>
           To see or delete the information we hold about you, email{" "}
-          <a href={`mailto:${site.email}`} className="font-semibold text-yellow underline">{site.email}</a>.
+          <a href={`mailto:${site.email}`} className="font-semibold text-orange-deep underline">{site.email}</a>.
         </p>
       </main>
       <Footer />

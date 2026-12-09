@@ -14,11 +14,11 @@ type Props = {
 /** Fixed-ratio box so there is never layout shift, with or without a photo. */
 export default function Media({ img, placeholder, sizes, aspect = "aspect-[4/3]", className = "" }: Props) {
   return (
-    <div className={`relative w-full overflow-hidden bg-[#2a2a2a] ${aspect} ${className}`}>
+    <div className={`relative w-full overflow-hidden bg-mist ${aspect} ${className}`}>
       {img ? (
         <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={sizes} quality={70} loading="lazy" className="h-full w-full object-cover" />
       ) : (
-        <div role="img" aria-label={`Photo placeholder: ${placeholder}`} className="flex h-full w-full items-center justify-center p-4 text-center text-sm font-semibold uppercase tracking-wide text-soft">
+        <div role="img" aria-label={`Photo placeholder: ${placeholder}`} className="flex h-full w-full items-center justify-center p-4 text-center text-sm font-semibold uppercase tracking-wide text-muted">
           Photo needed: {placeholder}
         </div>
       )}

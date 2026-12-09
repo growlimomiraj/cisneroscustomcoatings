@@ -1,28 +1,33 @@
 import { site, dirLabel } from "@/site.config";
 import QuoteForm from "../QuoteForm";
+import { CheckIcon, PhoneIcon, PinIcon } from "../icons";
 
-type Props = { variant: "top" | "closing" };
-
-/** Full-width textured form band. "top" sits right under the hero and is the #quote target. */
-export default function QuoteBand({ variant }: Props) {
-  const top = variant === "top";
+/** Closing section: pitch + areas served on the left, second quote card on the right. */
+export default function QuoteBand() {
   return (
-    <section id={top ? "quote" : "quote-closing"} className="bg-texture">
-      <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-        {!top ? (
-          <h2 className="mb-6 text-center font-display text-[1.9rem] leading-tight text-white md:text-5xl">
-            {site.quoteBand.closingHeading}
-          </h2>
-        ) : null}
-        <QuoteForm idPrefix={top ? "q1" : "q2"} location={top ? "form_top" : "form_closing"} asHeading={top} />
-        <div className="mt-6 space-y-1 text-center text-white">
-          <p>
-            <span className="font-bold text-yellow">Free site assessment and quote.</span> Pricing depends on square footage, slab condition and system.
-          </p>
-          <p className="text-sm text-soft">
-            ★ {site.googleRating} Google · {site.license} · DIR {dirLabel} · Licensed &amp; insured · BBB listed
-          </p>
+    <section id="quote-closing" className="bg-lines">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
+        <div className="text-white">
+          <h2 className="text-[1.85rem] font-extrabold leading-tight md:text-[2.6rem]">{site.quoteBand.closingHeading}</h2>
+          <p className="mt-4 text-lg text-white/80">{site.quoteBand.closingSub}</p>
+          <ul className="mt-6 space-y-2.5">
+            {[`${site.license} · Licensed & insured`, `DIR ${dirLabel}`, "BBB listed", `${site.googleRating}★ Google rating`].map((t) => (
+              <li key={t} className="flex items-center gap-2.5 font-semibold">
+                <CheckIcon className="h-5 w-5 text-orange" /> {t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-6">
+            <p className="flex items-center gap-2 font-heading text-lg font-bold">
+              <PinIcon className="h-5 w-5 text-orange" /> {site.areas.heading}
+            </p>
+            <p className="mt-1 text-white/75">{site.areas.sub}.</p>
+            <a href={site.phoneHref} data-track="phone_click" data-location="closing_number" className="mt-4 inline-flex items-center gap-2 font-heading text-xl font-bold text-orange hover:underline">
+              <PhoneIcon /> {site.phoneDisplay}
+            </a>
+          </div>
         </div>
+        <QuoteForm idPrefix="q2" location="form_closing" />
       </div>
     </section>
   );

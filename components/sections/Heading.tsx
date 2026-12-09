@@ -3,22 +3,23 @@ type Props = {
   title: string;
   intro?: string;
   center?: boolean;
-  /** Title color: yellow (default) or white */
-  tone?: "yellow" | "white" | "black";
+  /** Section background the heading sits on */
+  tone?: "light" | "dark";
 };
 
-/** Eyebrow (small caps) + big display headline + optional intro — the reference's heading pattern. */
-export default function Heading({ eyebrow, title, intro, center = false, tone = "yellow" }: Props) {
-  const color = tone === "yellow" ? "text-yellow" : tone === "white" ? "text-white" : "text-black";
+/** Orange eyebrow with a short rule + Montserrat headline + optional intro. */
+export default function Heading({ eyebrow, title, intro, center = false, tone = "light" }: Props) {
+  const dark = tone === "dark";
   return (
-    <div className={center ? "text-center" : ""}>
+    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {eyebrow ? (
-        <p className={`text-sm font-bold uppercase tracking-[0.12em] ${tone === "black" ? "text-black" : "text-yellow"}`}>{eyebrow}</p>
+        <p className={`flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] ${dark ? "text-orange" : "text-orange-deep"} ${center ? "justify-center" : ""}`}>
+          <span className="h-0.5 w-8 rounded-full bg-orange" aria-hidden="true" />
+          {eyebrow}
+        </p>
       ) : null}
-      <h2 className={`mt-2 font-display text-[1.9rem] leading-[1.08] md:text-5xl ${color}`}>{title}</h2>
-      {intro ? (
-        <p className={`mt-4 text-lg ${tone === "black" ? "text-black" : "text-white"} ${center ? "mx-auto max-w-3xl" : "max-w-3xl"}`}>{intro}</p>
-      ) : null}
+      <h2 className={`mt-3 text-[1.85rem] font-extrabold leading-tight md:text-[2.6rem] ${dark ? "text-white" : "text-ink"}`}>{title}</h2>
+      {intro ? <p className={`mt-4 text-lg ${dark ? "text-white/80" : "text-muted"}`}>{intro}</p> : null}
     </div>
   );
 }

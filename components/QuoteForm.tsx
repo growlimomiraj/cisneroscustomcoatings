@@ -28,22 +28,24 @@ function readAttribution(): Attr {
   return out;
 }
 
-const field = "block w-full min-h-12 rounded-none border-2 border-black bg-white px-3 text-base text-black placeholder:text-gray-500";
-const label = "mb-1 block text-sm font-bold uppercase tracking-wide text-yellow";
+const field =
+  "block w-full min-h-12 rounded-lg border border-line bg-cloud px-3.5 text-base text-ink placeholder:text-muted/80 focus:border-orange focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange/30";
+const label = "mb-1.5 block text-sm font-semibold text-ink";
 
 type Props = {
   /** Unique per form instance so field ids never collide */
   idPrefix: string;
   /** Sent with lead_form_submit so you can tell the two forms apart */
   location: string;
+  /** Render the card title as an <h2> (true where the form is a section's main heading) */
+  asHeading?: boolean;
 };
 
 /**
- * Two-step quote form (project → contact), modeled on the reference's stepped form.
- * The step title is the band's headline. Both steps live in one <form>, so a single
- * submit sends everything to /api/leads. Step navigation needs JS.
+ * Two-step quote card (project → contact) with a progress bar. Both steps live in one <form>,
+ * so a single submit sends everything to /api/leads. Step navigation needs JS.
  */
-export default function QuoteForm({ idPrefix, location, asHeading = false }: Props & { asHeading?: boolean }) {
+export default function QuoteForm({ idPrefix, location, asHeading = false }: Props) {
   const Title = asHeading ? "h2" : "p";
   const [attr, setAttr] = useState<Attr>({ gclid: "", utm_source: "", utm_medium: "", utm_campaign: "" });
   const [step, setStep] = useState<1 | 2>(1);
@@ -97,55 +99,66 @@ export default function QuoteForm({ idPrefix, location, asHeading = false }: Pro
     }
   }
 
-  const stepTitle = step === 1 ? "Step 1 of 2 — Tell Us About Your Project" : "Step 2 of 2 — Tell Us Where To Reach You";
-
   return (
-    <form action="/api/leads" method="post" onSubmit={onSubmit} noValidate={false} className="relative">
-      <Title className="text-center font-display text-2xl leading-tight text-yellow md:text-[2.4rem]" aria-live="polite">
-        {stepTitle}
-      </Title>
+    <form action="/api/leads" method="post" onSubmit={onSubmit} className="relative rounded-2xl bg-white p-6 text-body shadow-lift md:p-8">
+      <Title className="font-heading text-2xl font-extrabold text-ink md:text-[1.7rem]">Get Your Free Quote</Title>
+      <p className="mt-1 text-sm text-muted">Free site assessment · No obligation</p>
+
+      {/* Progress */}
+      <div className="mt-5" aria-live="polite">
+        <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
+          <span className="text-orange-deep">Step {step} of 2</span>
+          <span className="text-muted">{step === 1 ? "Your project" : "Your contact details"}</span>
+        </div>
+        <div className="mt-2 grid grid-cols-2 gap-1.5" aria-hidden="true">
+          <span className="h-1.5 rounded-full bg-orange" />
+          <span className={`h-1.5 rounded-full ${step === 2 ? "bg-orange" : "bg-line"}`} />
+        </div>
+      </div>
 
       {/* Step 1 — project */}
-      <fieldset ref={step1Ref} hidden={step !== 1} className="mt-6 grid gap-4 md:grid-cols-3">
+      <fieldset ref={step1Ref} hidden={step !== 1} className="mt-5 space-y-4">
         <legend className="sr-only">Your project</legend>
         <div>
           <label htmlFor={id("facility")} className={label}>Facility type</label>
           <select id={id("facility")} name="facility_type" required defaultValue="" className={field}>
-            <option value="" disabled>Select…</option>
+            <option value="" disabled>Select facility type</option>
             {site.facilityTypes.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         </div>
-        <div>
-          <label htmlFor={id("service")} className={label}>Service</label>
-          <select id={id("service")} name="service" required defaultValue="" className={field}>
-            <option value="" disabled>Select…</option>
-            {site.serviceOptions.map((o) => <option key={o} value={o}>{o}</option>)}
-          </select>
-        </div>
-        <div>
-          <label htmlFor={id("sqft")} className={label}>Approx. sq ft</label>
-          <input id={id("sqft")} name="sqft" type="text" inputMode="numeric" placeholder="e.g. 12,000" className={field} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor={id("service")} className={label}>Service</label>
+            <select id={id("service")} name="service" required defaultValue="" className={field}>
+              <option value="" disabled>Select service</option>
+              {site.serviceOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor={id("sqft")} className={label}>Approx. sq ft</label>
+            <input id={id("sqft")} name="sqft" type="text" inputMode="numeric" placeholder="e.g. 12,000" className={field} />
+          </div>
         </div>
       </fieldset>
 
       {/* Step 2 — contact (kept in the DOM so one submit sends everything) */}
-      <fieldset ref={step2Ref} hidden={step !== 2} className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <fieldset ref={step2Ref} hidden={step !== 2} className="mt-5 grid gap-4 sm:grid-cols-2">
         <legend className="sr-only">Your contact details</legend>
         <div>
           <label htmlFor={id("name")} className={label}>Name</label>
-          <input id={id("name")} name="name" type="text" autoComplete="name" required={step === 2} minLength={2} placeholder="Name" className={field} />
+          <input id={id("name")} name="name" type="text" autoComplete="name" required={step === 2} minLength={2} className={field} />
         </div>
         <div>
           <label htmlFor={id("company")} className={label}>Company/Organization</label>
-          <input id={id("company")} name="company" type="text" autoComplete="organization" placeholder="Company" className={field} />
+          <input id={id("company")} name="company" type="text" autoComplete="organization" className={field} />
         </div>
         <div>
           <label htmlFor={id("phone")} className={label}>Phone</label>
-          <input id={id("phone")} name="phone" type="tel" autoComplete="tel" inputMode="tel" required={step === 2} minLength={10} placeholder="Phone" className={field} />
+          <input id={id("phone")} name="phone" type="tel" autoComplete="tel" inputMode="tel" required={step === 2} minLength={10} className={field} />
         </div>
         <div>
           <label htmlFor={id("email")} className={label}>Email</label>
-          <input id={id("email")} name="email" type="email" autoComplete="email" required={step === 2} placeholder="Email" className={field} />
+          <input id={id("email")} name="email" type="email" autoComplete="email" required={step === 2} className={field} />
         </div>
       </fieldset>
 
@@ -158,32 +171,28 @@ export default function QuoteForm({ idPrefix, location, asHeading = false }: Pro
         <input key={k} type="hidden" name={k} value={attr[k]} readOnly />
       ))}
 
-      <p aria-live="polite" className={`mt-3 text-center font-semibold text-[#ff8a75] ${status === "error" ? "" : "sr-only"}`}>
+      <p aria-live="polite" className={`mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-danger ${status === "error" ? "" : "sr-only"}`}>
         {status === "error" ? errorMsg : ""}
       </p>
 
-      <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+      <div className="mt-5 flex items-center gap-3">
         {step === 2 ? (
-          <button type="button" onClick={() => setStep(1)} className="min-h-12 px-4 font-semibold uppercase text-white underline">
-            ← Back
+          <button type="button" onClick={() => setStep(1)} className="min-h-[52px] rounded-[10px] border border-line px-4 font-semibold text-ink hover:bg-cloud">
+            Back
           </button>
         ) : null}
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex min-h-14 w-full items-center justify-center border-[3px] border-black bg-yellow px-10 font-display text-xl uppercase text-black hover:bg-white disabled:opacity-70 sm:w-auto md:text-2xl"
+          className="bg-brand inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-[10px] px-6 font-heading text-lg font-bold text-white disabled:opacity-70"
         >
-          {step === 1 ? (
-            <>
-              Next Step<span aria-hidden="true" className="ml-2 font-sans font-bold">→</span>
-            </>
-          ) : status === "sending" ? "Sending…" : "Get Quote"}
+          {step === 1 ? "Continue" : status === "sending" ? "Sending…" : "Get Quote"}
         </button>
       </div>
 
-      <p className="mt-4 text-center text-xs text-soft">
+      <p className="mt-4 text-xs leading-relaxed text-muted">
         By submitting, you agree to be contacted about your project. See our{" "}
-        <a href="/privacy" className="underline">Privacy Policy</a>.
+        <a href="/privacy" className="font-semibold text-ink underline">Privacy Policy</a>.
       </p>
     </form>
   );
