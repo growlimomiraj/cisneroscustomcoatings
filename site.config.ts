@@ -11,6 +11,14 @@ export type ImageAsset = {
   alt: string;
 } | null;
 
+/** Client project photos (from the client's own website), resized and stripped of metadata, in /public/images. */
+const photo = (file: string, width: number, height: number, alt: string): ImageAsset => ({
+  src: `/images/${file}.jpg`,
+  width,
+  height,
+  alt,
+});
+
 export const site = {
   // ---------- Business ----------
   businessName: "Cisneros Decorative Concrete", // {{BUSINESS_NAME}}
@@ -29,7 +37,7 @@ export const site = {
 
   // ---------- Brand ----------
   brandAccent: "#1D4ED8", // {{BRAND_ACCENT}} (buttons only)
-  logo: null as ImageAsset, // MISSING — text logo is used until set
+  logo: photo("logo", 800, 173, "Cisneros Decorative Concrete"),
 
   // ---------- Site / SEO ----------
   siteUrl: "https://www.example.com", // MISSING production domain
@@ -42,29 +50,33 @@ export const site = {
   // ---------- Tracking ----------
   gtmId: "", // {{GTM_ID}} — GTM is not loaded until set (e.g. "GTM-XXXXXXX")
 
-  // ---------- Images (place pre-optimized AVIF/WebP in /public/images/commercial) ----------
+  // ---------- Images (client project photos in /public/images; alt text never names a city) ----------
   images: {
-    hero: null as ImageAsset, // {{HERO_IMAGE}} e.g. { src: "/images/commercial/hero.avif", width: 1920, height: 1080, alt: "Polished concrete warehouse floor" }
+    hero: photo("hero-industrial", 1600, 1200, "Bright industrial facility with a seamless light grey epoxy floor"),
     services: {
-      polishing: null as ImageAsset,
-      epoxy: null as ImageAsset,
-      coatings: null as ImageAsset,
+      polishing: photo("svc-polished-carwash", 1600, 1200, "Dark polished concrete floor in a commercial customer area"),
+      epoxy: photo("svc-epoxy-warehouse", 800, 1066, "Glossy grey epoxy floor in a warehouse"),
+      coatings: photo("svc-coatings-industrial", 800, 1066, "Light grey industrial floor coating in a metal building"),
     },
     industries: {
-      warehouses: null as ImageAsset,
-      schools: null as ImageAsset,
-      healthcare: null as ImageAsset,
-      foodService: null as ImageAsset,
+      warehouses: photo("ind-warehouse", 1024, 768, "Warehouse with a fog grey solid-color epoxy floor"),
+      schools: photo("ind-school-auditorium", 1600, 1200, "School auditorium with a new coated concrete floor"),
+      healthcare: photo("ind-healthcare-clinic", 1024, 768, "Eye care clinic with a seamless medium grey floor"),
+      foodService: photo("ind-food-kitchen", 1200, 1600, "Commercial kitchen with a charcoal food-grade floor and coved walls"),
     },
-    beforeAfter: [
-      { before: null as ImageAsset, after: null as ImageAsset, caption: "[Facility type — system] REPLACE" }, // {{BA_1_BEFORE}} / {{BA_1_AFTER}}
-      { before: null as ImageAsset, after: null as ImageAsset, caption: "[Facility type — system] REPLACE" }, // {{BA_2_BEFORE}} / {{BA_2_AFTER}}
-      { before: null as ImageAsset, after: null as ImageAsset, caption: "[Facility type — system] REPLACE" }, // {{BA_3_BEFORE}} / {{BA_3_AFTER}}
+    // Numbered project grid (real jobs; the client site has no before/after pairs)
+    work: [
+      { img: photo("work-veterinary", 1600, 1200, "Animal hospital treatment area with an epoxy flake floor"), caption: "Animal hospital — epoxy flake floor" },
+      { img: photo("work-laboratory", 1024, 768, "Laboratory with a brown epoxy flake floor"), caption: "Laboratory — epoxy flake floor" },
+      { img: photo("work-kitchen-flake", 768, 1024, "Commercial kitchen with a grey epoxy flake floor"), caption: "Commercial kitchen — flake floor" },
+      { img: photo("work-polished-industrial", 800, 599, "Large industrial building with a glossy concrete floor"), caption: "Industrial building — concrete coating" },
+      { img: photo("work-shop-grey", 900, 1200, "Shop with a whisper grey solid epoxy floor"), caption: "Shop — solid grey epoxy" },
+      { img: photo("work-resurfacing", 800, 1066, "Empty commercial space after concrete floor resurfacing"), caption: "Commercial space — resurfacing" },
     ],
     // Photo/text split sections
-    operations: null as ImageAsset, // crew working in an open facility
-    heavyTraffic: null as ImageAsset, // finished commercial floor in use
-    publicWorks: null as ImageAsset, // finished school floor (gym, hallway or cafeteria)
+    operations: photo("split-operations-shop", 800, 1066, "Service workshop with a glossy blue epoxy floor"),
+    heavyTraffic: photo("split-heavy-traffic-service", 1024, 768, "Vehicle service shop with a grey epoxy flake floor"),
+    publicWorks: photo("split-public-school", 1600, 1200, "School room with a bright white seamless floor"),
   },
 
   // ---------- Layout sections (structure modeled on the reference page; copy from CLIENT FACTS only) ----------
@@ -110,14 +122,13 @@ export const site = {
   gallery: {
     eyebrow: "Recent work",
     heading: "Commercial Floors We've Finished",
-    // Replace with real project photos + facility type captions
     slides: [
-      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
-      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
-      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
-      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
-      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
-      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
+      { img: photo("gal-hangar", 1200, 1600, "Aircraft hangar with a glossy grey epoxy floor"), caption: "Aircraft hangar — epoxy" },
+      { img: photo("gal-warehouse-grey", 1200, 900, "Warehouse with racking and a light grey epoxy floor"), caption: "Warehouse — grey epoxy" },
+      { img: photo("gal-laundromat-polished", 1200, 1600, "Laundromat with a polished concrete floor"), caption: "Laundromat — polished concrete" },
+      { img: photo("gal-auditorium", 1600, 1200, "School auditorium aisle with a new coated floor"), caption: "School auditorium — coating" },
+      { img: photo("gal-food-grade", 800, 600, "Food prep room with a food-grade flake floor and cove base"), caption: "Food service — food-grade floor" },
+      { img: photo("gal-school-corridor", 800, 600, "Large school room with a stained, sealed concrete floor"), caption: "School — sealed concrete" },
     ],
   },
 

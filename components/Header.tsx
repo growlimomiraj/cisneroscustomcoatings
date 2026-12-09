@@ -5,7 +5,18 @@ import { PhoneIcon } from "./icons";
 
 function Logo({ className = "" }: { className?: string }) {
   if (site.logo) {
-    return <Image src={site.logo.src} alt={site.businessName} width={site.logo.width} height={site.logo.height} className={`h-full w-auto ${className}`} loading="eager" />;
+    return (
+      <Image
+        src={site.logo.src}
+        alt={site.businessName}
+        width={site.logo.width}
+        height={site.logo.height}
+        sizes="(min-width: 768px) 240px, 180px"
+        quality={75}
+        loading="eager"
+        className={`h-[38px] w-auto md:h-[52px] ${className}`}
+      />
+    );
   }
   // Text logo until the client's logo file is added
   return (
@@ -27,13 +38,13 @@ export default function Header() {
             <Logo />
           </a>
           <div className="bg-yellow-grad">
-            <div className="mx-auto flex h-16 max-w-7xl items-center justify-end gap-6 pl-60 pr-4">
+            <div className="mx-auto flex h-16 max-w-7xl items-center justify-end gap-6 pl-[300px] pr-4">
               <p className="font-display text-lg uppercase text-black lg:text-xl">{site.topTagline}</p>
               <CtaButtons location="header" compact />
             </div>
           </div>
           <nav aria-label="Page sections" className="border-b-[3px] border-yellow bg-black">
-            <ul className="mx-auto flex h-[68px] max-w-7xl items-center justify-end gap-1 pl-60 pr-4">
+            <ul className="mx-auto flex h-[68px] max-w-7xl items-center justify-end gap-1 pl-[300px] pr-4">
               {site.nav.map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="px-3 py-2 text-base font-semibold uppercase text-yellow hover:bg-yellow hover:text-black lg:text-lg">

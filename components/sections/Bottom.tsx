@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site, faqs, dirLabel } from "@/site.config";
 import CtaButtons from "../CtaButtons";
 import { PhoneIcon } from "../icons";
@@ -65,10 +66,14 @@ export function Footer() {
     <footer className="bg-texture">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-3">
         <div>
-          <p className="font-display uppercase leading-[0.95]">
-            <span className="block text-3xl text-yellow">Cisneros</span>
-            <span className="block text-sm text-white">Decorative Concrete</span>
-          </p>
+          {site.logo ? (
+            <Image src={site.logo.src} alt={site.businessName} width={site.logo.width} height={site.logo.height} sizes="260px" quality={75} className="h-auto w-[260px]" />
+          ) : (
+            <p className="font-display uppercase leading-[0.95]">
+              <span className="block text-3xl text-yellow">Cisneros</span>
+              <span className="block text-sm text-white">Decorative Concrete</span>
+            </p>
+          )}
           <ul className="mt-5 space-y-2 text-white">
             <li>{site.license}</li>
             <li>DIR {dirLabel}</li>

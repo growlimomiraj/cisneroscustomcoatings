@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site, dirLabel } from "@/site.config";
 import { CheckIcon } from "../icons";
 
@@ -25,8 +26,7 @@ export default function WhyChoose() {
         </div>
         <div className="flex aspect-square items-center justify-center border-[3px] border-black bg-black p-8 text-center">
           {site.logo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={site.logo.src} alt={site.businessName} width={site.logo.width} height={site.logo.height} loading="lazy" className="h-auto w-full" />
+            <Image src={site.logo.src} alt={site.businessName} width={site.logo.width} height={site.logo.height} sizes="(min-width: 768px) 420px, 90vw" quality={75} className="h-auto w-full" />
           ) : (
             <span className="font-display uppercase leading-[0.95]">
               <span className="block text-5xl text-yellow md:text-6xl">Cisneros</span>
