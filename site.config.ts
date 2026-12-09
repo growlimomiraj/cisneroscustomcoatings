@@ -204,7 +204,7 @@ export const site = {
   // ---------- Copy ----------
   hero: {
     eyebrow: "Commercial & Industrial Flooring · Central California",
-    h1: "Commercial Floors Built for Heavy Traffic — Polished Concrete, Epoxy & Industrial Coatings",
+    h1: "Commercial Floors Built for Durability —Polished Concrete, Epoxy & Industrial Coatings",
     sub: "Seamless, slip-resistant, easy-to-clean floors for warehouses, schools, healthcare and food service.",
     bullets: [
       "DIR-registered for public works",
