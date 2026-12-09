@@ -1,32 +1,27 @@
 import Image from "next/image";
 import { site } from "@/site.config";
 import CtaButtons from "../CtaButtons";
-import { CheckIcon } from "../icons";
 
-/** Full-bleed photo hero, centered headline + button pair (form sits in the band directly below). */
+/** Full-bleed photo hero: centered yellow display headline, white sub-line, button pair. */
 export default function Hero() {
   const img = site.images.hero;
   return (
-    <section className="relative bg-ink text-white">
+    <section className="relative overflow-hidden border-b-[6px] border-yellow bg-[#2b2b2b]">
       {img ? (
         <>
           <Image src={img.src} alt={img.alt} fill preload fetchPriority="high" sizes="100vw" quality={70} className="object-cover" />
-          <div className="absolute inset-0 bg-black/65" aria-hidden="true" />
+          <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
         </>
-      ) : null}
+      ) : (
+        <div className="bg-texture absolute inset-0" aria-hidden="true" />
+      )}
 
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 py-14 text-center md:py-24">
-        <h1 className="text-[1.75rem] font-extrabold leading-tight md:text-5xl">{site.hero.h1}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-gray-100 md:text-xl">{site.hero.sub}</p>
-        <ul className="mt-6 flex flex-col items-start gap-2 text-left sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-6">
-          {site.hero.bullets.map((b) => (
-            <li key={b} className="flex items-center gap-2">
-              <CheckIcon className="h-5 w-5 shrink-0 text-white" />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-        <CtaButtons location="hero" tone="dark" className="mt-8 md:justify-center" />
+      <div className="relative mx-auto flex min-h-[460px] max-w-5xl flex-col items-center justify-center px-4 py-14 text-center md:min-h-[560px] md:py-20">
+        <h1 className="font-display text-[2.1rem] leading-[1.08] text-yellow [text-shadow:0_2px_0_#000] md:text-[3.6rem]">
+          {site.hero.h1}
+        </h1>
+        <p className="mt-5 max-w-3xl text-xl font-semibold text-white md:text-[1.7rem] md:leading-snug">{site.hero.sub}</p>
+        <CtaButtons location="hero" className="mt-8 md:justify-center" />
       </div>
     </section>
   );

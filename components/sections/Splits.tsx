@@ -11,30 +11,34 @@ type SplitProps = {
   img: ImageAsset;
   placeholder: string;
   imageSide: "left" | "right";
-  band?: boolean;
+  bg: "gray" | "black" | "texture";
   ctaLocation?: string;
 };
 
-/** Photo + text, alternating sides on desktop; photo first on mobile. */
-function Split({ eyebrow, heading, bullets, img, placeholder, imageSide, band = false, ctaLocation }: SplitProps) {
+const bgClass = { gray: "bg-texture-gray", black: "bg-black", texture: "bg-texture" };
+
+/** Dashed-yellow-framed photo + text, alternating sides on desktop; photo first on mobile. */
+function Split({ eyebrow, heading, bullets, img, placeholder, imageSide, bg, ctaLocation }: SplitProps) {
   return (
-    <section className={band ? "bg-band" : ""}>
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-12 md:py-16">
+    <section className={bgClass[bg]}>
+      <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:gap-14 md:py-20">
         <div className={imageSide === "right" ? "md:order-2" : ""}>
-          <Media img={img} placeholder={placeholder} sizes="(min-width: 768px) 560px, 100vw" className="rounded-lg" />
+          <div className="frame-dashed">
+            <Media img={img} placeholder={placeholder} sizes="(min-width: 768px) 600px, 100vw" aspect="aspect-[4/5] md:aspect-[5/6]" />
+          </div>
         </div>
         <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-muted">{eyebrow}</p>
-          <h2 className="mt-1 text-2xl font-extrabold md:text-3xl">{heading}</h2>
-          <ul className="mt-6 space-y-3">
+          <p className="text-sm font-bold uppercase tracking-[0.12em] text-yellow">{eyebrow}</p>
+          <h2 className="mt-2 font-display text-[1.9rem] leading-[1.08] text-yellow md:text-5xl">{heading}</h2>
+          <ul className="mt-7 space-y-4 text-lg text-white">
             {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-2">
-                <CheckIcon className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
+              <li key={b} className="flex items-start gap-3">
+                <CheckIcon className="mt-1 h-5 w-5 shrink-0 text-yellow" />
                 <span>{b}</span>
               </li>
             ))}
           </ul>
-          {ctaLocation ? <CtaButtons location={ctaLocation} className="mt-8" /> : null}
+          {ctaLocation ? <CtaButtons location={ctaLocation} className="mt-9" /> : null}
         </div>
       </div>
     </section>
@@ -43,26 +47,21 @@ function Split({ eyebrow, heading, bullets, img, placeholder, imageSide, band = 
 
 export function OperationsSplit() {
   const s = site.operationsSplit;
-  return <Split {...s} img={site.images.operations} placeholder="Crew working in an open facility" imageSide="left" />;
+  return <Split {...s} img={site.images.operations} placeholder="Crew working in an open facility" imageSide="left" bg="gray" />;
 }
 
 export function HeavyTrafficSplit() {
   const s = site.heavyTrafficSplit;
-  const bullets = [
-    `${site.why[0]} (${dirLabel})`,
-    ...site.why.slice(1),
-    ...(site.commercialWarranty ? [`Commercial warranty: ${site.commercialWarranty}`] : []),
-  ];
   return (
     <Split
       eyebrow={s.eyebrow}
       heading={s.heading}
-      bullets={bullets}
+      bullets={s.bullets}
       img={site.images.heavyTraffic}
       placeholder="Finished commercial floor in use"
       imageSide="right"
-      band
-      ctaLocation="why_split"
+      bg="gray"
+      ctaLocation="heavy_traffic"
     />
   );
 }
@@ -78,6 +77,7 @@ export function PublicWorksSplit() {
       img={site.images.publicWorks}
       placeholder="Finished school floor"
       imageSide="left"
+      bg="black"
     />
   );
 }

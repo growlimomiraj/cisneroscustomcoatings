@@ -1,29 +1,38 @@
 import { site } from "@/site.config";
 
+/** Black reviews section: big title, rating summary, dark review cards with initial avatars. */
 export default function Testimonials() {
   return (
-    <section id="reviews" className="bg-band">
-      <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <p className="text-center text-sm font-bold uppercase tracking-wide text-muted">Reviews</p>
-        <h2 className="mt-1 text-center text-2xl font-extrabold md:text-3xl">What Clients Say</h2>
-        <p className="mt-3 text-center text-lg font-bold">
-          <span aria-hidden="true">★★★★★</span> {site.googleRating} on Google
-        </p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+    <section id="reviews" className="bg-black">
+      <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
+        <div className="text-center">
+          <h2 className="font-display text-[2.4rem] leading-none text-yellow md:text-6xl">Reviews</h2>
+          <p className="mt-3 font-display text-xl uppercase text-white md:text-2xl">What our clients say</p>
+          <p className="mt-6 inline-flex items-center gap-2 border border-line px-4 py-2 text-white">
+            <span aria-hidden="true" className="text-yellow">★★★★★</span>
+            <span className="font-bold">{site.googleRating}</span>
+            <span className="text-soft">on Google</span>
+          </p>
+        </div>
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {site.testimonials.map((t, i) => (
-            <figure key={i} className="rounded-lg border-2 border-dashed border-line bg-white p-5">
-              <blockquote className="text-ink">&ldquo;{t.quote}&rdquo;</blockquote>
-              <figcaption className="mt-4 text-sm">
-                <span className="block font-bold">{t.name}</span>
-                <span className="text-muted">{t.role} · {t.facility}</span>
+            <figure key={i} className="flex flex-col border-2 border-dashed border-line bg-card p-6">
+              <span aria-hidden="true" className="text-yellow">★★★★★</span>
+              <blockquote className="mt-3 flex-1 text-white">&ldquo;{t.quote}&rdquo;</blockquote>
+              <figcaption className="mt-5 flex items-center gap-3 text-sm">
+                <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-yellow font-bold text-black">?</span>
+                <span>
+                  <span className="block font-bold text-white">{t.name}</span>
+                  <span className="text-soft">{t.role} · {t.facility}</span>
+                </span>
               </figcaption>
             </figure>
           ))}
         </div>
         {site.googleReviewsUrl ? (
-          <p className="mt-6 text-center">
-            <a href={site.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
-              Read our Google reviews
+          <p className="mt-8 text-center">
+            <a href={site.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-yellow underline">
+              Read our Google reviews →
             </a>
           </p>
         ) : null}

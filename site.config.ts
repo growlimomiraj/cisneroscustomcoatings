@@ -75,12 +75,56 @@ export const site = {
     closingSub: "Free site assessment. Pricing based on square footage, slab condition and system.",
   },
 
-  stats: [
-    { big: "15+", small: "Years installing commercial floors" },
-    { big: "500+", small: "Projects completed" },
-    { big: "4.9★", small: "Google rating" },
-    { big: "DIR", small: "Registered for public works" },
+  topTagline: "Licensed & Insured · CA Lic. #1027106",
+
+  nav: [
+    { label: "Services", href: "#services" },
+    { label: "Industries", href: "#industries" },
+    { label: "Process", href: "#process" },
+    { label: "Pricing", href: "#pricing" },
+    { label: "Reviews", href: "#reviews" },
+    { label: "FAQ", href: "#faq" },
   ],
+
+  // Two-line big stat + one-line description (yellow strip under the form)
+  stats: [
+    { top: "DIR", bottom: "Registered", small: "Ready for public works and school projects" },
+    { top: "Food", bottom: "Grade", small: "HACCP-standard Ucrete PU cement for kitchens" },
+    { top: "15+", bottom: "Years", small: "500+ commercial and public projects" },
+    { top: "4.9★", bottom: "Google", small: "Rated by our clients" },
+  ],
+
+  whyChoose: [
+    { title: "DIR-Registered for Public Works", text: "Ready for public school and prevailing-wage projects." }, // [confirm certified payroll]
+    { title: "Licensed & Insured", text: "CA Lic. #1027106. BBB listed." },
+    { title: "Proper Diamond-Grind Prep", text: "Coatings bond to clean, open concrete, so floors last." },
+    { title: "Food-Grade Systems", text: "Ucrete PU cement meets HACCP standards and handles -40°C to 150°C." },
+    { title: "Scheduled Around You", text: "Installs planned around school calendars and business hours." },
+  ],
+
+  callBar: {
+    heading: "Get a Quote for Your Facility",
+    sub: "Concrete Polishing · Epoxy Flooring · Industrial Coatings",
+  },
+
+  gallery: {
+    eyebrow: "Recent work",
+    heading: "Commercial Floors We've Finished",
+    // Replace with real project photos + facility type captions
+    slides: [
+      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
+      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
+      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
+      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
+      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
+      { img: null as ImageAsset, caption: "Facility type — REPLACE" },
+    ],
+  },
+
+  areas: {
+    heading: "Areas We Serve",
+    sub: "Commercial flooring for facilities across Central California",
+  },
 
   problemSolution: {
     eyebrow: "Why commercial floors fail",
@@ -113,8 +157,14 @@ export const site = {
   },
 
   heavyTrafficSplit: {
-    eyebrow: "Why facility managers choose us",
+    eyebrow: "Built to last",
     heading: "Floors Built for Heavy Traffic",
+    bullets: [
+      "Seamless, non-porous surfaces that resist liquids and stains",
+      "Polyurea and Ucrete PU cement for impact, abrasion and chemicals",
+      "Anti-slip textures and quartz broadcast for wet areas",
+      "Epoxy coving at the wall-floor joint for easy sanitizing",
+    ],
   },
 
   publicWorksSplit: {

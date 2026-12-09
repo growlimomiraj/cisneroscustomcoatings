@@ -1,37 +1,33 @@
 import { site } from "@/site.config";
 import CtaButtons from "../CtaButtons";
 import Media from "../Media";
+import Heading from "./Heading";
 
-function Tag({ children }: { children: string }) {
-  return (
-    <span className="absolute left-2 top-2 z-10 rounded bg-ink px-2 py-0.5 text-xs font-bold uppercase text-white">{children}</span>
-  );
-}
-
+/** Numbered photo cards — the reference's "every step" grid, used for our before/after pairs. */
 export default function BeforeAfter() {
+  const cards = site.images.beforeAfter.flatMap((pair, i) => [
+    { img: pair.before, label: "Before", caption: pair.caption, n: i * 2 + 1, key: `b${i}` },
+    { img: pair.after, label: "After", caption: pair.caption, n: i * 2 + 2, key: `a${i}` },
+  ]);
   return (
-    <section id="before-after" className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-      <p className="text-center text-sm font-bold uppercase tracking-wide text-muted">Our work</p>
-      <h2 className="mt-1 text-center text-2xl font-extrabold md:text-3xl">Before &amp; After: Commercial Projects</h2>
-      <div className="mt-8 grid gap-8 lg:grid-cols-3">
-        {site.images.beforeAfter.map((pair, i) => (
-          <figure key={i}>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="relative">
-                <Tag>Before</Tag>
-                <Media img={pair.before} placeholder={`Before ${i + 1}`} sizes="(min-width: 1024px) 180px, 50vw" />
-              </div>
-              <div className="relative">
-                <Tag>After</Tag>
-                <Media img={pair.after} placeholder={`After ${i + 1}`} sizes="(min-width: 1024px) 180px, 50vw" />
-              </div>
-            </div>
-            <figcaption className="mt-2 text-sm font-medium text-muted">{pair.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <div className="mt-10 flex justify-center">
-        <CtaButtons location="after_before_after" />
+    <section id="before-after" className="bg-texture">
+      <div className="mx-auto max-w-7xl px-4 py-14 md:py-20">
+        <Heading eyebrow="Our work" title="Before & After: Commercial Projects" intro="Real floors, start to finish." center tone="white" />
+        <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+          {cards.map((c) => (
+            <figure key={c.key} className="border border-line bg-black">
+              <Media img={c.img} placeholder={`${c.label} ${Math.ceil(c.n / 2)}`} sizes="(min-width: 1024px) 400px, 50vw" />
+              <figcaption className="p-4">
+                <span className="font-display text-2xl text-yellow">{String(c.n).padStart(2, "0")}</span>
+                <span className="ml-2 font-bold uppercase text-white">{c.label}</span>
+                <span className="mt-1 block text-sm text-soft">{c.caption}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mt-12 flex justify-center">
+          <CtaButtons location="after_before_after" />
+        </div>
       </div>
     </section>
   );

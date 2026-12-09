@@ -1,37 +1,86 @@
 @import "tailwindcss";
 
+/* Design tokens — matched to the reference page's palette and type */
 @theme inline {
-  --color-ink: #1f2937;
-  --color-band: #f3f4f6;
-  --color-muted: #4b5563;
-  --color-line: #d1d5db;
-  --color-accent: var(--accent, #1d4ed8);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --color-yellow: #fec809;
+  --color-yellow-2: #ee9a07;
+  --color-navy: #003670;
+  --color-ink: #000000;
+  --color-coal: #111111;
+  --color-card: #1a1a1a;
+  --color-slate: #3d3d3d;
+  --color-soft: #d1d5db;
+  --color-line: rgba(255, 255, 255, 0.18);
+  --color-danger: #e5533d;
+  --font-display: var(--nf-display), "Arial Black", Impact, sans-serif;
+  --font-sans: var(--nf-body), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 html {
-  color: var(--color-ink);
-  background: #fff;
+  background: #000;
+  color: #fff;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+@media (min-width: 768px) {
+  html { scroll-padding-top: 132px; }
 }
 
 body {
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
-/* Skip layout/paint work for below-the-fold sections until they near the viewport (not an animation). */
+/* Yellow gradient band */
+.bg-yellow-grad {
+  background-color: #fec809;
+  background-image: linear-gradient(180deg, #fec809 0%, #ee9a07 100%);
+}
+
+/* Dark "concrete" texture done in CSS (no image request) */
+.bg-texture {
+  background-color: #161616;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 7px 7px, 13px 13px;
+  background-position: 0 0, 3px 5px;
+}
+.bg-texture-gray {
+  background-color: #3d3d3d;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 6px 6px, 11px 11px;
+  background-position: 0 0, 2px 4px;
+}
+
+/* Dashed yellow photo frame */
+.frame-dashed {
+  border: 3px dashed #fec809;
+  padding: 10px;
+}
+
+/* Skip layout/paint for below-the-fold sections until needed */
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
 
-/* Native FAQ marker cleanup */
+/* Native <details> cleanup */
 summary::-webkit-details-marker { display: none; }
 summary { list-style: none; cursor: pointer; }
 details[open] .faq-icon { transform: rotate(45deg); }
 
+/* Horizontal gallery (scroll-snap) */
+.snap-track {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.snap-track::-webkit-scrollbar { display: none; }
+.snap-track > * { scroll-snap-align: start; }
+
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid #fec809;
   outline-offset: 2px;
 }
