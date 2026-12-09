@@ -4,11 +4,15 @@ import Header from "@/components/Header";
 import StickyCtaBar from "@/components/StickyCtaBar";
 import JsonLd from "@/components/JsonLd";
 import Hero from "@/components/sections/Hero";
-import TrustStrip from "@/components/sections/TrustStrip";
+import QuoteBand from "@/components/sections/QuoteBand";
+import StatStrip from "@/components/sections/StatStrip";
+import ProblemSolution from "@/components/sections/ProblemSolution";
 import Services from "@/components/sections/Services";
 import Industries from "@/components/sections/Industries";
+import { OperationsSplit, HeavyTrafficSplit, PublicWorksSplit } from "@/components/sections/Splits";
+import Process from "@/components/sections/Process";
 import BeforeAfter from "@/components/sections/BeforeAfter";
-import { Why, Process } from "@/components/sections/WhyProcess";
+import Cost from "@/components/sections/Cost";
 import Testimonials from "@/components/sections/Testimonials";
 import { FinalCta, Faq, Footer } from "@/components/sections/Bottom";
 
@@ -21,6 +25,7 @@ export const metadata: Metadata = {
   openGraph: { title: site.title, description: metaDescription, url: site.route, type: "website" },
 };
 
+/** Section order follows the approved reference layout. */
 export default function CommercialFlooringPage() {
   return (
     <div className="pb-[76px] md:pb-0">
@@ -28,15 +33,21 @@ export default function CommercialFlooringPage() {
       <Header />
       <main>
         <Hero />
-        <TrustStrip />
+        <QuoteBand variant="top" />
+        <StatStrip />
+        <div className="cv-auto"><ProblemSolution /></div>
         <div className="cv-auto"><Services /></div>
         <div className="cv-auto"><Industries /></div>
-        <div className="cv-auto"><BeforeAfter /></div>
-        <div className="cv-auto"><Why /></div>
+        <div className="cv-auto"><OperationsSplit /></div>
         <div className="cv-auto"><Process /></div>
-        <div className="cv-auto"><Testimonials /></div>
+        <div className="cv-auto"><BeforeAfter /></div>
+        <div className="cv-auto"><HeavyTrafficSplit /></div>
+        <div className="cv-auto"><PublicWorksSplit /></div>
         <div className="cv-auto"><FinalCta /></div>
+        <div className="cv-auto"><Cost /></div>
+        <div className="cv-auto"><Testimonials /></div>
         <div className="cv-auto"><Faq /></div>
+        <div className="cv-auto"><QuoteBand variant="closing" /></div>
       </main>
       <div className="cv-auto"><Footer /></div>
       <StickyCtaBar />

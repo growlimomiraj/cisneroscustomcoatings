@@ -7,7 +7,8 @@ export default function Industries() {
   return (
     <section id="industries" className="bg-band">
       <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <h2 className="text-2xl font-bold md:text-3xl">Industries We Serve</h2>
+        <p className="text-sm font-bold uppercase tracking-wide text-muted">Industries</p>
+        <h2 className="mt-1 text-2xl font-extrabold md:text-3xl">Industries We Serve</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {site.industries.map((ind) => (
             <article key={ind.key} className="overflow-hidden rounded-lg border border-line bg-white">

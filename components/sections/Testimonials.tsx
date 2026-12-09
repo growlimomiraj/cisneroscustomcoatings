@@ -4,8 +4,12 @@ export default function Testimonials() {
   return (
     <section id="reviews" className="bg-band">
       <div className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-        <h2 className="text-2xl font-bold md:text-3xl">What Clients Say</h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-3">
+        <p className="text-center text-sm font-bold uppercase tracking-wide text-muted">Reviews</p>
+        <h2 className="mt-1 text-center text-2xl font-extrabold md:text-3xl">What Clients Say</h2>
+        <p className="mt-3 text-center text-lg font-bold">
+          <span aria-hidden="true">★★★★★</span> {site.googleRating} on Google
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {site.testimonials.map((t, i) => (
             <figure key={i} className="rounded-lg border-2 border-dashed border-line bg-white p-5">
               <blockquote className="text-ink">&ldquo;{t.quote}&rdquo;</blockquote>

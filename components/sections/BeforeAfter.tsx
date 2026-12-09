@@ -11,7 +11,8 @@ function Tag({ children }: { children: string }) {
 export default function BeforeAfter() {
   return (
     <section id="before-after" className="mx-auto max-w-6xl px-4 py-12 md:py-16">
-      <h2 className="text-2xl font-bold md:text-3xl">Before &amp; After: Commercial Projects</h2>
+      <p className="text-center text-sm font-bold uppercase tracking-wide text-muted">Our work</p>
+      <h2 className="mt-1 text-center text-2xl font-extrabold md:text-3xl">Before &amp; After: Commercial Projects</h2>
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         {site.images.beforeAfter.map((pair, i) => (
           <figure key={i}>

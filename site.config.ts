@@ -61,6 +61,85 @@ export const site = {
       { before: null as ImageAsset, after: null as ImageAsset, caption: "[Facility type — system] REPLACE" }, // {{BA_2_BEFORE}} / {{BA_2_AFTER}}
       { before: null as ImageAsset, after: null as ImageAsset, caption: "[Facility type — system] REPLACE" }, // {{BA_3_BEFORE}} / {{BA_3_AFTER}}
     ],
+    // Photo/text split sections
+    operations: null as ImageAsset, // crew working in an open facility
+    heavyTraffic: null as ImageAsset, // finished commercial floor in use
+    publicWorks: null as ImageAsset, // finished school floor (gym, hallway or cafeteria)
+  },
+
+  // ---------- Layout sections (structure modeled on the reference page; copy from CLIENT FACTS only) ----------
+  quoteBand: {
+    heading: "Get a Free Site Assessment & Quote",
+    sub: "Tell us about your facility and we'll follow up about your project.",
+    closingHeading: "Ready to Price Your Floor?",
+    closingSub: "Free site assessment. Pricing based on square footage, slab condition and system.",
+  },
+
+  stats: [
+    { big: "15+", small: "Years installing commercial floors" },
+    { big: "500+", small: "Projects completed" },
+    { big: "4.9★", small: "Google rating" },
+    { big: "DIR", small: "Registered for public works" },
+  ],
+
+  problemSolution: {
+    eyebrow: "Why commercial floors fail",
+    heading: "Common Floor Problems — And What We Install Instead",
+    problems: [
+      "Bare concrete that dusts and stains",
+      "Joints and seams that trap dirt and bacteria",
+      "Surfaces that get slippery when wet",
+      "Coatings that fail under impact, chemicals or thermal shock",
+      "Long shutdowns to install or cure",
+    ],
+    solutions: [
+      "Diamond-ground prep and densified, polished concrete that stops dusting",
+      "Seamless, non-porous epoxy with coving at the wall-floor joint",
+      "Anti-slip textures and quartz broadcast",
+      "Ucrete PU cement rated -40°C to 150°C; polyurea for impact and abrasion",
+      "Installs scheduled around your hours; fast-cure and low-odor systems",
+    ],
+  },
+
+  operationsSplit: {
+    eyebrow: "Scheduling",
+    heading: "Installed Around Your Operation",
+    bullets: [
+      "Installs planned around school calendars and business hours",
+      "Polyaspartic systems cure fast",
+      "Ucrete PU cement is low-odor and non-tainting, so food areas reopen fast",
+      "Free site assessment before anything is scheduled",
+    ],
+  },
+
+  heavyTrafficSplit: {
+    eyebrow: "Why facility managers choose us",
+    heading: "Floors Built for Heavy Traffic",
+  },
+
+  publicWorksSplit: {
+    eyebrow: "Schools & public works",
+    heading: "Ready for Public School Projects",
+    bullets: [
+      "DIR-registered for public works", // [confirm certified payroll / prevailing wage]
+      "CA Lic. #1027106 · Licensed & insured",
+      "Anti-slip, dust-free floors for classrooms, gyms and cafeterias",
+      "School colors or logo built into the floor",
+      "Work scheduled around the school calendar",
+    ],
+  },
+
+  processBanner: "Every project starts with a free site assessment and quote.",
+
+  cost: {
+    eyebrow: "Pricing",
+    heading: "What Does a Commercial Floor Cost?",
+    sub: "Every floor is priced from a free site assessment. Three things set the number:",
+    factors: [
+      { title: "Square footage", text: "The size of the area to be finished." },
+      { title: "Slab condition", text: "Cracks, damage and prep needed before the system goes down." },
+      { title: "System & finish", text: "Polished level, epoxy build or industrial coating." },
+    ],
   },
 
   // ---------- Copy ----------

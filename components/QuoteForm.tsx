@@ -30,12 +30,27 @@ function readAttribution(): Attr {
 
 const field =
   "block w-full min-h-12 rounded-md border border-line bg-white px-3 text-base text-ink placeholder:text-gray-500";
-const label = "mb-1 block text-sm font-medium text-ink";
+const label = "mb-1 block text-sm font-medium";
 
-export default function QuoteForm() {
+type Props = {
+  /** Unique per form instance so field ids never collide */
+  idPrefix: string;
+  /** Sent with lead_form_submit so you can tell the two forms apart */
+  location: string;
+  /** "dark" = labels on a charcoal band */
+  tone?: "light" | "dark";
+};
+
+/**
+ * Horizontal band layout (4 columns on desktop, stacked on mobile).
+ * Works without JS (posts to /api/leads and redirects); with JS it submits via fetch.
+ */
+export default function QuoteForm({ idPrefix, location, tone = "light" }: Props) {
   const [attr, setAttr] = useState<Attr>({ gclid: "", utm_source: "", utm_medium: "", utm_campaign: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const id = (name: string) => `${idPrefix}-${name}`;
+  const labelCls = `${label} ${tone === "dark" ? "text-white" : "text-ink"}`;
 
   useEffect(() => {
     setAttr(readAttribution());
@@ -60,7 +75,7 @@ export default function QuoteForm() {
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: string[] };
       if (!res.ok || !json.ok) throw new Error(json.errors?.join(" ") || "Something went wrong. Please try again or call us.");
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "lead_form_submit", facility_type: String(data.facility_type || "") });
+      window.dataLayer.push({ event: "lead_form_submit", facility_type: String(data.facility_type || ""), location });
       window.location.assign(`${site.route}/thank-you`);
     } catch (err) {
       setStatus("error");
@@ -69,68 +84,67 @@ export default function QuoteForm() {
   }
 
   return (
-    <form action="/api/leads" method="post" onSubmit={onSubmit} className="relative space-y-3">
-      <div>
-        <label htmlFor="f-name" className={label}>Name</label>
-        <input id="f-name" name="name" type="text" autoComplete="name" required minLength={2} className={field} />
-      </div>
-      <div>
-        <label htmlFor="f-company" className={label}>Company/Organization</label>
-        <input id="f-company" name="company" type="text" autoComplete="organization" className={field} />
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form action="/api/leads" method="post" onSubmit={onSubmit} className="relative">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <label htmlFor="f-phone" className={label}>Phone</label>
-          <input id="f-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" required minLength={10} className={field} />
+          <label htmlFor={id("name")} className={labelCls}>Name</label>
+          <input id={id("name")} name="name" type="text" autoComplete="name" required minLength={2} className={field} />
         </div>
         <div>
-          <label htmlFor="f-email" className={label}>Email</label>
-          <input id="f-email" name="email" type="email" autoComplete="email" required className={field} />
+          <label htmlFor={id("company")} className={labelCls}>Company/Organization</label>
+          <input id={id("company")} name="company" type="text" autoComplete="organization" className={field} />
         </div>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <label htmlFor="f-facility" className={label}>Facility type</label>
-          <select id="f-facility" name="facility_type" required defaultValue="" className={field}>
+          <label htmlFor={id("phone")} className={labelCls}>Phone</label>
+          <input id={id("phone")} name="phone" type="tel" autoComplete="tel" inputMode="tel" required minLength={10} className={field} />
+        </div>
+        <div>
+          <label htmlFor={id("email")} className={labelCls}>Email</label>
+          <input id={id("email")} name="email" type="email" autoComplete="email" required className={field} />
+        </div>
+        <div>
+          <label htmlFor={id("facility")} className={labelCls}>Facility type</label>
+          <select id={id("facility")} name="facility_type" required defaultValue="" className={field}>
             <option value="" disabled>Select…</option>
             {site.facilityTypes.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="f-service" className={label}>Service</label>
-          <select id="f-service" name="service" required defaultValue="" className={field}>
+          <label htmlFor={id("service")} className={labelCls}>Service</label>
+          <select id={id("service")} name="service" required defaultValue="" className={field}>
             <option value="" disabled>Select…</option>
             {site.serviceOptions.map((o) => <option key={o} value={o}>{o}</option>)}
           </select>
         </div>
-      </div>
-      <div>
-        <label htmlFor="f-sqft" className={label}>Approx. sq ft</label>
-        <input id="f-sqft" name="sqft" type="text" inputMode="numeric" placeholder="e.g. 12,000" className={field} />
+        <div>
+          <label htmlFor={id("sqft")} className={labelCls}>Approx. sq ft</label>
+          <input id={id("sqft")} name="sqft" type="text" inputMode="numeric" placeholder="e.g. 12,000" className={field} />
+        </div>
+        <div className="flex items-end">
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-70"
+          >
+            {status === "sending" ? "Sending…" : "Get Quote"}
+          </button>
+        </div>
       </div>
 
       {/* Honeypot — hidden from people and assistive tech */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="f-website">Website</label>
-        <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id("website")}>Website</label>
+        <input id={id("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       {ATTR_KEYS.map((k) => (
         <input key={k} type="hidden" name={k} value={attr[k]} readOnly />
       ))}
 
-      <p aria-live="polite" className={`text-sm font-medium text-red-700 ${status === "error" ? "" : "sr-only"}`}>
+      <p aria-live="polite" className={`mt-3 text-sm font-medium ${tone === "dark" ? "text-red-300" : "text-red-700"} ${status === "error" ? "" : "sr-only"}`}>
         {status === "error" ? errorMsg : ""}
       </p>
-
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-accent px-6 text-base font-semibold text-white hover:opacity-90 disabled:opacity-70"
-      >
-        {status === "sending" ? "Sending…" : "Get Quote"}
-      </button>
-      <p className="text-xs text-muted">
+      <p className={`mt-3 text-xs ${tone === "dark" ? "text-gray-300" : "text-muted"}`}>
         By submitting, you agree to be contacted about your project. See our{" "}
         <a href="/privacy" className="underline">Privacy Policy</a>.
       </p>
