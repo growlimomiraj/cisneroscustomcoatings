@@ -44,7 +44,7 @@ export default function Header() {
 
         <div className="hidden items-center gap-4 md:flex">
           <a href={site.phoneHref} data-track="phone_click" data-location="header_number" className="hidden text-right leading-tight xl:block">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-orange">Call or text</span>
+            <span className="block text-xs font-semibold uppercase tracking-wider text-orange">Call hotline</span>
             <span className="font-heading text-lg font-bold text-white">{site.phoneDisplay}</span>
           </a>
           <CtaButtons location="header" tone="dark" compact />
