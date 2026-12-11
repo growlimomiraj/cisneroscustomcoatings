@@ -205,7 +205,7 @@ export const site = {
   hero: {
     eyebrow: "Commercial & Industrial Flooring · Central California",
     h1: "Commercial Floors Starting from $3/Sq Ft — Polished Concrete, Epoxy & Industrial Coatings",
-    sub: "Seamless, slip-resistant, easy-to-clean floors for warehouses, schools, healthcare and food service.",
+    sub: "",
     bullets: [
       "DIR-registered for public works",
       "Food-grade (HACCP) systems",

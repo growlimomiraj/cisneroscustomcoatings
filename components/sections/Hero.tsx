@@ -25,7 +25,7 @@ export default function Hero() {
             {lead}
             {rest ? <span className="mt-2 block text-xl font-bold leading-snug text-orange md:text-2xl">{rest}</span> : null}
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-white/85">{site.hero.sub}</p>
+          {site.hero.sub ? <p className="mt-5 max-w-xl text-lg text-white/85">{site.hero.sub}</p> : null}
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
             {site.hero.bullets.map((b) => (
               <li key={b} className="flex items-center gap-2.5 font-semibold">
