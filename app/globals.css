@@ -76,6 +76,34 @@ details[open] .faq-icon { transform: rotate(45deg); }
 .snap-track::-webkit-scrollbar { display: none; }
 .snap-track > * { scroll-snap-align: start; }
 
+/* Fast continuous horizontal reviews marquee */
+@keyframes reviews-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.reviews-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: reviews-marquee 16s linear infinite;
+}
+
+.reviews-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-marquee-track {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
 :focus-visible {
   outline: 3px solid #ec8c23;
   outline-offset: 2px;

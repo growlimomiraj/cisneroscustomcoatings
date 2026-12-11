@@ -5,6 +5,7 @@ import StickyCtaBar from "@/components/StickyCtaBar";
 import JsonLd from "@/components/JsonLd";
 import Hero from "@/components/sections/Hero";
 import StatStrip from "@/components/sections/StatStrip";
+import ReviewsMarquee from "@/components/sections/ReviewsMarquee";
 import Services from "@/components/sections/Services";
 import ProblemSolution from "@/components/sections/ProblemSolution";
 import Industries from "@/components/sections/Industries";
@@ -35,6 +36,7 @@ export default function CommercialFlooringPage() {
       <main>
         <Hero />
         <StatStrip />
+        <ReviewsMarquee />
         <div className="cv-auto"><Services /></div>
         <div className="cv-auto"><ProblemSolution /></div>
         <div className="cv-auto"><Industries /></div>

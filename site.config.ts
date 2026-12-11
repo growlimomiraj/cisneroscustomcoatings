@@ -32,8 +32,9 @@ export const site = {
   yearsInBusiness: "15+",
   projects: "500+",
   googleRating: "4.9",
+  googleReviewCount: 278,
   commercialWarranty: "", // {{COMMERCIAL_WARRANTY}} — hidden if empty
-  googleReviewsUrl: "", // {{GOOGLE_REVIEWS_URL}} — link hidden if empty
+  googleReviewsUrl: "https://maps.app.goo.gl/i49VZU9kyQJDNoTb6",
 
   // ---------- Brand ----------
   brandAccent: "#1D4ED8", // {{BRAND_ACCENT}} (buttons only)
@@ -301,10 +302,91 @@ export const site = {
     { title: "Final walkthrough", text: "We review the finished floor with you." },
   ],
 
+  googleReviews: [
+    {
+      name: "David Searcy",
+      time: "10 months ago",
+      quote:
+        "If you're looking for a reliable and professional company for your garage project or a larger project like an office, this is the place to go. They handled my office building project with utmost care and attention to detail. Competitive pricing and top-notch quality.",
+    },
+    {
+      name: "Ton Dar",
+      time: "4 weeks ago",
+      quote:
+        "We absolutely love how our garage floor turned out! It looks beautiful, and it completely transformed the space. The team was wonderful to work with and genuinely cared about making sure we were happy. We would definitely recommend them!",
+    },
+    {
+      name: "Marc Obenshain",
+      time: "2 months ago",
+      quote:
+        "The Cisneros crew did an awesome job on my garage floor! It was ground, coated with a polyaspartic material, then sanded and coated with polyurethane. The floor is beautiful, the price was very competitive, and they left the site perfectly clean.",
+    },
+    {
+      name: "Elizabeth Garza",
+      time: "2 months ago",
+      quote:
+        "Thank you Luis and your team for transforming our old pool deck from old and ugly to new and beautiful. You and your team worked a miracle in just 2 days. I highly recommend Cisneros Decorative Concrete.",
+    },
+    {
+      name: "Marcus Escobedo",
+      time: "8 months ago",
+      quote:
+        "Everything and personnel were 100% efficient and customer-based from the start. The owner contacted me right away, worked with my schedule, and the job was done in a day. My floors came out better than I expected.",
+    },
+    {
+      name: "Stacie Haskill",
+      time: "4 months ago",
+      quote:
+        "Luis was very responsive and within 2 days was at our house, on time, and very easy to work with. Ryan and the team were very knowledgeable and worked quickly. I would absolutely recommend them for your cement needs.",
+    },
+    {
+      name: "Johanna Wheeler",
+      time: "a year ago",
+      quote:
+        "I would definitely recommend Cisneros Decorative Concrete for any decorative flooring project! Ryan stood out with his knowledge, prices were reasonable, and the crew turned our ugly stained concrete into a beautiful piece of work!",
+    },
+    {
+      name: "Marybeth Garrison",
+      time: "a year ago",
+      quote:
+        "The team at Cisneros Decorative Concrete were excellent communicators, plus they were on time to both start and finish the project. They were friendly, knowledgeable, skilled and I am so happy with the finished project!",
+    },
+    {
+      name: "Robert Garza",
+      time: "2 months ago",
+      quote:
+        "Excellent service and friendly staff. Luis was exceptional to work with. We love our new pool deck and we are thinking about having more work done to the front entrance of our house.",
+    },
+    {
+      name: "Andrew P.",
+      time: "2 years ago",
+      quote:
+        "Luis was quick and responsive to all of my questions and needs. Very professional and competitive in pricing. They were on time, completed in no time, and it looks amazing! People are already giving big compliments.",
+    },
+  ],
+
   testimonials: [
-    { name: "REPLACE WITH REAL REVIEW", role: "Role", facility: "Facility type", quote: "REPLACE WITH REAL REVIEW — 2–3 line quote from a real client, used with permission." },
-    { name: "REPLACE WITH REAL REVIEW", role: "Role", facility: "Facility type", quote: "REPLACE WITH REAL REVIEW — 2–3 line quote from a real client, used with permission." },
-    { name: "REPLACE WITH REAL REVIEW", role: "Role", facility: "Facility type", quote: "REPLACE WITH REAL REVIEW — 2–3 line quote from a real client, used with permission." },
+    {
+      name: "David Searcy",
+      role: "Google Review",
+      facility: "Office Building",
+      quote:
+        "They handled my office building project with utmost care and attention to detail. The pricing was competitive, and the quality of work was top-notch.",
+    },
+    {
+      name: "Marc Obenshain",
+      role: "Google Review",
+      facility: "Polyaspartic Floor",
+      quote:
+        "The Cisneros crew did an awesome job! Ground, coated with polyaspartic, sanded and coated with polyurethane. Competitive price and left the site perfectly clean.",
+    },
+    {
+      name: "Marcus Escobedo",
+      role: "Google Review",
+      facility: "Epoxy Flake Floor",
+      quote:
+        "100% efficient and customer-based from the start. Worked with my schedule, finished on time, and the floors came out better than I expected.",
+    },
   ],
 
   facilityTypes: ["Warehouse", "School", "Hospital-Healthcare", "Food Service", "Other"],

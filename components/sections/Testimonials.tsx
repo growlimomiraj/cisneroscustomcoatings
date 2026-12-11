@@ -35,7 +35,7 @@ export default function Testimonials() {
                 </div>
                 <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-body">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4 text-sm">
-                  <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-bold text-orange">?</span>
+                  <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-bold text-orange">{t.name.charAt(0).toUpperCase()}</span>
                   <span>
                     <span className="block font-bold text-ink">{t.name}</span>
                     <span className="text-muted">{t.role} · {t.facility}</span>
