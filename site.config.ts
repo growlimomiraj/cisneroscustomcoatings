@@ -205,7 +205,7 @@ export const site = {
   // ---------- Copy ----------
   hero: {
     eyebrow: "Commercial & Industrial Flooring · Central California",
-    h1: "Commercial Floors Starting from $3/Sq Ft — Polished Concrete, Epoxy & Industrial Coatings",
+    h1: "Commercial Floors Starting from $3 Sqft — Polished Concrete, Epoxy & Industrial Coatings",
     sub: "",
     bullets: [
       "DIR-registered for public works",
