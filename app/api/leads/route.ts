@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { site } from "@/site.config";
 import { parseLead, type Lead } from "@/lib/validation";
 
-// Webflow Cloud runs route handlers on the Edge runtime (fetch-only code, no Node APIs needed).
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
