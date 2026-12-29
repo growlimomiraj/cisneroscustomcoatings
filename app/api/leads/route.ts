@@ -24,6 +24,52 @@ async function saveToSupabase(lead: Lead) {
   if (!res.ok) throw new Error(`Supabase ${res.status}: ${await res.text()}`);
 }
 
+/**
+ * Forward the lead to the main website's form-submission webhooks (LEAD_WEBHOOK_URLS, comma-separated),
+ * in the same shape Webflow sends for the site's own "Contact 1 Form", so it lands in the same pipeline.
+ */
+async function forwardToWebhooks(lead: Lead) {
+  const urls = (process.env.LEAD_WEBHOOK_URLS ?? "").split(",").map((u) => u.trim()).filter(Boolean);
+  if (!urls.length) throw new Error("Lead webhooks not configured");
+  const [first = "", ...rest] = lead.name.split(/\s+/);
+  const payload = {
+    name: "Contact 1 Form",
+    site: process.env.WEBFLOW_SITE_ID ?? "",
+    data: {
+      "First Name": first,
+      "Last Name": rest.join(" "),
+      "Email": lead.email,
+      "Phone": lead.phone,
+      "Street Address": "",
+      "City": "",
+      "State": "",
+      "Zipcode": "",
+      "How Did You Hear About Us": "Commercial Flooring landing page",
+      "Floor Size In Sq Feet": lead.sqft,
+      "Tell Us More About Your Floor": [
+        lead.company && `Company: ${lead.company}`,
+        lead.facility_type && `Facility: ${lead.facility_type}`,
+        lead.service && `Service: ${lead.service}`,
+      ].filter(Boolean).join(". "),
+      "Landing Page": "/commercial-flooring",
+      gclid: lead.gclid,
+      utm_source: lead.utm_source,
+      utm_medium: lead.utm_medium,
+      utm_campaign: lead.utm_campaign,
+    },
+    d: new Date().toISOString(),
+    _id: crypto.randomUUID(),
+  };
+  const sent = await Promise.allSettled(
+    urls.map(async (u) => {
+      const res = await fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error(`Webhook ${res.status}`);
+    }),
+  );
+  sent.forEach((r) => r.status === "rejected" && console.error("[leads] webhook", r.reason));
+  if (!sent.some((r) => r.status === "fulfilled")) throw new Error("All lead webhooks failed");
+}
+
 async function sendEmail(lead: Lead) {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_EMAIL;
@@ -72,7 +118,7 @@ export async function POST(req: Request) {
   if (!lead) return respond(isJson, req, false, errors, 422);
 
   // Store + notify in parallel; the lead counts as captured if either succeeds.
-  const results = await Promise.allSettled([saveToSupabase(lead), sendEmail(lead)]);
+  const results = await Promise.allSettled([forwardToWebhooks(lead), saveToSupabase(lead), sendEmail(lead)]);
   results.forEach((r) => r.status === "rejected" && console.error("[leads]", r.reason));
   const ok = results.some((r) => r.status === "fulfilled");
   if (!ok) return respond(isJson, req, false, ["We couldn't send your request. Please call us."], 500);
