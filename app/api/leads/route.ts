@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { site } from "@/site.config";
 import { parseLead, type Lead } from "@/lib/validation";
 
-export const runtime = "nodejs";
+// Webflow Cloud runs route handlers on the Edge runtime (fetch-only code, no Node APIs needed).
+export const runtime = "edge";
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -83,6 +84,7 @@ export async function POST(req: Request) {
 /** JSON for the enhanced form; 303 redirects for the no-JS fallback. */
 function respond(isJson: boolean, req: Request, ok: boolean, errors: string[] = [], status = 200) {
   if (isJson) return NextResponse.json({ ok, errors }, { status: ok ? 200 : status });
-  const dest = ok ? `${site.route}/thank-you` : `${site.route}?error=1#quote`;
-  return NextResponse.redirect(new URL(dest, req.url), 303);
+  const dest = ok ? `${site.route}/thank-you` : `${site.route || "/"}?error=1#quote`;
+  // Path-only Location: the browser resolves it against the public URL, whatever host the function sees.
+  return new NextResponse(null, { status: 303, headers: { Location: dest } });
 }

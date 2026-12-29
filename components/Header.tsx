@@ -26,7 +26,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-ink">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-[76px]">
-        <a href={site.route} className="shrink-0">
+        <a href={site.route || "/"} className="shrink-0">
           <Logo />
         </a>
 

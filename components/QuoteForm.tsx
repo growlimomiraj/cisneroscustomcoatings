@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/site.config";
+import { site, basePath } from "@/site.config";
 
 const ATTR_KEYS = ["gclid", "utm_source", "utm_medium", "utm_campaign"] as const;
 type Attr = Record<(typeof ATTR_KEYS)[number], string>;
@@ -83,7 +83,7 @@ export default function QuoteForm({ idPrefix, location, asHeading = false }: Pro
     setErrorMsg("");
     const data = Object.fromEntries(new FormData(e.currentTarget).entries());
     try {
-      const res = await fetch("/api/leads", {
+      const res = await fetch(`${basePath}/api/leads`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data),
@@ -100,7 +100,7 @@ export default function QuoteForm({ idPrefix, location, asHeading = false }: Pro
   }
 
   return (
-    <form action="/api/leads" method="post" onSubmit={onSubmit} className="relative rounded-2xl bg-white p-6 text-body shadow-lift md:p-8">
+    <form action={`${basePath}/api/leads`} method="post" onSubmit={onSubmit} className="relative rounded-2xl bg-white p-6 text-body shadow-lift md:p-8">
       <Title className="font-heading text-2xl font-extrabold text-ink md:text-[1.7rem]">Get Your Free Quote</Title>
       <p className="mt-1 text-sm text-muted">Free site assessment · No obligation</p>
 
@@ -192,7 +192,7 @@ export default function QuoteForm({ idPrefix, location, asHeading = false }: Pro
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         By submitting, you agree to be contacted about your project. See our{" "}
-        <a href="/privacy" className="font-semibold text-ink underline">Privacy Policy</a>.
+        <a href={`${basePath}/privacy`} className="font-semibold text-ink underline">Privacy Policy</a>.
       </p>
     </form>
   );

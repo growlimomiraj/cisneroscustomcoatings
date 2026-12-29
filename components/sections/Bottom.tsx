@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site, faqs, dirLabel } from "@/site.config";
+import { site, faqs, dirLabel, basePath } from "@/site.config";
 import CtaButtons from "../CtaButtons";
 import { MailIcon, PhoneIcon, PinIcon } from "../icons";
 
@@ -110,7 +110,7 @@ export function Footer() {
             {site.nav.map((n) => (
               <li key={n.href}><a href={`${site.route}${n.href}`} className="hover:text-orange">{n.label}</a></li>
             ))}
-            <li><a href="/privacy" className="hover:text-orange">Privacy Policy</a></li>
+            <li><a href={`${basePath}/privacy`} className="hover:text-orange">Privacy Policy</a></li>
           </ul>
         </div>
         <div>
@@ -124,7 +124,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-white/60 md:flex-row">
           <p>© {year} {site.businessName}. All rights reserved.</p>
-          <a href="/privacy" className="hover:text-orange">Privacy Policy</a>
+          <a href={`${basePath}/privacy`} className="hover:text-orange">Privacy Policy</a>
         </div>
       </div>
     </footer>

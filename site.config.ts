@@ -19,6 +19,13 @@ const photo = (file: string, width: number, height: number, alt: string): ImageA
   alt,
 });
 
+/**
+ * Mount path when the app runs under a path of the main domain (Webflow Cloud), e.g. "/commercial-flooring".
+ * Set NEXT_PUBLIC_BASE_PATH in the Webflow Cloud environment to the mount path. Empty locally and on Vercel.
+ * Next.js prefixes <Link>, next/image and redirect() by itself; plain <a href>, <form action> and fetch() need this.
+ */
+export const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+
 export const site = {
   // ---------- Business ----------
   businessName: "Cisneros Decorative Concrete", // {{BUSINESS_NAME}}
@@ -41,9 +48,9 @@ export const site = {
   logo: photo("logo", 800, 173, "Cisneros Decorative Concrete"),
 
   // ---------- Site / SEO ----------
-  siteUrl: "https://www.example.com", // MISSING production domain
+  siteUrl: "https://www.cisneroscustomcoatings.com", // production domain
   noindex: true, // keep true until launch is approved
-  route: "/commercial-flooring",
+  route: basePath, // the page is the app root; the mount path supplies "/commercial-flooring"
   title:
     "Commercial Epoxy, Concrete Polishing & Coatings | Cisneros Decorative Concrete",
   privacyLastUpdated: "December 9, 2026",

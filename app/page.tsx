@@ -24,8 +24,8 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: site.title,
   description: metaDescription,
-  alternates: { canonical: site.route },
-  openGraph: { title: site.title, description: metaDescription, url: site.route, type: "website" },
+  alternates: { canonical: site.route || "/" },
+  openGraph: { title: site.title, description: metaDescription, url: site.route || "/", type: "website" },
 };
 
 export default function CommercialFlooringPage() {
